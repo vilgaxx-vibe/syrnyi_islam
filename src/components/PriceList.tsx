@@ -2,6 +2,7 @@ import { MessageCircle, Plus, Search } from 'lucide-react'
 import { useState } from 'react'
 import { useI18n } from '../i18n'
 import { categories, products, type Product } from '../data/products'
+import { matchesQuery } from '../lib/search'
 import { priceQuestionLink } from '../lib/whatsapp'
 import { button, card, input } from './ui/styles'
 
@@ -10,23 +11,14 @@ interface PriceListProps {
   onAdd: (product: Product) => void
 }
 
-const normalize = (text: string) => text.toLowerCase().replaceAll('ё', 'е')
-
 export function PriceList({ quantities, onAdd }: PriceListProps) {
   const { t } = useI18n()
   const [query, setQuery] = useState('')
 
-  const words = normalize(query).split(/\s+/).filter(Boolean)
   const groups = categories
     .map((category) => ({
       ...category,
-      items: products.filter((product) => {
-        if (product.category !== category.id) return false
-        const source = [product.name, product.pack, product.description]
-        // Ищем и по русскому тексту, и по переводу.
-        const text = normalize([...source, ...source.map((part) => t(part))].join(' '))
-        return words.every((word) => text.includes(word))
-      }),
+      items: products.filter((product) => product.category === category.id && matchesQuery(product, query, t)),
     }))
     .filter((group) => group.items.length > 0)
   const nothingFound = groups.length === 0

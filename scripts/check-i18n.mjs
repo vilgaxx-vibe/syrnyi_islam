@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 const dict = readFileSync('src/i18n/messages.ts', 'utf8')
 const keys = new Set([...dict.matchAll(/^ {2}(?:'((?:[^'\\]|\\.)*)'|([А-Яа-яЁё]+)):/gm)].map((m) => m[1] ?? m[2]))
 const files = readdirSync('src', { recursive: true })
-  .filter((file) => /\.tsx?$/.test(file) && !file.includes('messages') && !file.includes('whatsapp') && !file.includes('i18n') && !file.includes('company'))
+  .filter((file) => /\.tsx?$/.test(file) && !file.includes('messages') && !file.includes('whatsapp') && !file.includes('i18n') && !file.includes('company') && !file.includes('search'))
 const missing = new Set()
 const used = new Set(['Сырный — Оптово-розничный продуктовый маркет в г. Ош'])
 const raw = []
@@ -13,7 +13,7 @@ for (const file of files) {
   const source = readFileSync(`src/${file}`, 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/ .*$|\{\/\*[\s\S]*?\*\/\}/gm, '')
   for (const line of source.split('\n')) {
     // Эти строки уходят продавцу по-русски и на сайте не показываются.
-    if (/^\s*(cartName|whatsappText|value):|replaceAll\(|Url: |encodeURI/.test(line)) continue
+    if (/^\s*(cartName|whatsappText|keywords|value):|replaceAll\(|Url: |encodeURI/.test(line)) continue
     const visible = line.replace(/message: '[^']*'|value: '[^']*'/g, '')
     for (const m of visible.matchAll(/'([^']*[А-Яа-яЁё][^']*)'|"([^"]*[А-Яа-яЁё][^"]*)"/g)) {
       const text = m[1] ?? m[2]

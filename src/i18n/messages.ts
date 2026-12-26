@@ -268,6 +268,10 @@ export const messages: Record<string, [ky: string, en: string]> = {
   ],
   'WhatsApp не открылся? Нажмите сюда': ['WhatsApp ачылган жокпу? Бул жерди басыңыз', 'WhatsApp didn’t open? Tap here'],
   Готово: ['Даяр', 'Done'],
+  'Введите номер полностью: не меньше 9 цифр': [
+    'Номерди толук жазыңыз: кеминде 9 сан',
+    'Enter the full number: at least 9 digits',
+  ],
 
   // Анкета для бизнеса
   'На главную': ['Башкы бетке', 'Home'],

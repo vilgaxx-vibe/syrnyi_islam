@@ -19,6 +19,8 @@ export interface Product {
   image: string
   imageAlt: string
   whatsappText: string
+  /** Слова, по которым покупатель тоже может искать товар. На сайте не видны. */
+  keywords: string
 }
 
 export const categories: Category[] = [
@@ -61,6 +63,7 @@ export const products: Product[] = [
     image: images.cheese,
     imageAlt: 'Сыр Моцарелла для пиццы',
     whatsappText: 'Здравствуйте! Хочу заказать Сыр Моцарелла для пиццы (1 кг)',
+    keywords: 'сыр сыры молочное сүт cheese',
   },
   {
     id: 'cheese-2',
@@ -74,6 +77,7 @@ export const products: Product[] = [
     image: images.cheese,
     imageAlt: 'Сыр Чеддер для бургеров',
     whatsappText: 'Здравствуйте! Хочу заказать Сыр Чеддер ломтевой',
+    keywords: 'сыр сыры молочное cheese',
   },
   {
     id: 'cheese-3',
@@ -87,6 +91,7 @@ export const products: Product[] = [
     image: images.cheese,
     imageAlt: 'Масло сливочное 82.5%',
     whatsappText: 'Здравствуйте! Хочу заказать Масло сливочное 82.5%',
+    keywords: 'масло молочное май butter',
   },
   {
     id: 'cheese-4',
@@ -100,6 +105,7 @@ export const products: Product[] = [
     image: images.cheese,
     imageAlt: 'Сыр Творожный Cremette',
     whatsappText: 'Здравствуйте! Хочу заказать Творожный сыр (2 кг)',
+    keywords: 'сыр сыры творог кремчиз быштак cheese',
   },
   {
     id: 'meat-1',
@@ -113,6 +119,7 @@ export const products: Product[] = [
     image: images.meat,
     imageAlt: 'Филе куриное охлажденное',
     whatsappText: 'Здравствуйте! Хочу заказать Филе куриное (1 кг)',
+    keywords: 'курица мясо птица тоок эт chicken meat',
   },
   {
     id: 'meat-2',
@@ -126,6 +133,7 @@ export const products: Product[] = [
     image: images.meat,
     imageAlt: 'Колбаса пепперони халал',
     whatsappText: 'Здравствуйте! Хочу заказать Пепперони для пиццы',
+    keywords: 'колбаса мясо говядина эт sausage meat',
   },
   {
     id: 'meat-3',
@@ -139,6 +147,7 @@ export const products: Product[] = [
     image: images.meat,
     imageAlt: 'Сосиски молочные халал',
     whatsappText: 'Здравствуйте! Хочу заказать Сосиски для хот-догов',
+    keywords: 'колбаса сосиска мясо эт sausage meat',
   },
   {
     id: 'groc-1',
@@ -152,6 +161,7 @@ export const products: Product[] = [
     image: images.grocery,
     imageAlt: 'Масло подсолнечное 5 л',
     whatsappText: 'Здравствуйте! Хочу заказать Масло подсолнечное 5 л',
+    keywords: 'масло растительное фритюр май oil',
   },
   {
     id: 'groc-2',
@@ -165,6 +175,7 @@ export const products: Product[] = [
     image: images.grocery,
     imageAlt: 'Рис лазер',
     whatsappText: 'Здравствуйте! Хочу заказать Рис лазер (5 кг)',
+    keywords: 'крупа плов күрүч rice',
   },
   {
     id: 'froz-1',
@@ -178,6 +189,7 @@ export const products: Product[] = [
     image: images.frozen,
     imageAlt: 'Картофель фри 2.5 кг',
     whatsappText: 'Здравствуйте! Хочу заказать Картофель фри (2.5 кг)',
+    keywords: 'картошка картофель заморозка картошка potato fries',
   },
   {
     id: 'froz-2',
@@ -191,6 +203,7 @@ export const products: Product[] = [
     image: images.frozen,
     imageAlt: 'Пельмени домашние с говядиной',
     whatsappText: 'Здравствуйте! Хочу заказать Пельмени домашние',
+    keywords: 'заморозка мясо говядина чүчпара эт meat dumplings',
   },
   {
     id: 'prod-1',
@@ -204,6 +217,7 @@ export const products: Product[] = [
     image: images.produce,
     imageAlt: 'Томаты свежие розовые',
     whatsappText: 'Здравствуйте! Хочу заказать Томаты розовые',
+    keywords: 'помидоры овощи жашылча tomato vegetables',
   },
   {
     id: 'prod-2',
@@ -217,6 +231,7 @@ export const products: Product[] = [
     image: images.produce,
     imageAlt: 'Яблоки отборные сладкие',
     whatsappText: 'Здравствуйте! Хочу заказать Яблоки Голден',
+    keywords: 'фрукты яблоко алма мөмө fruit apple',
   },
   {
     id: 'house-1',
@@ -230,6 +245,7 @@ export const products: Product[] = [
     image: images.household,
     imageAlt: 'Средство для мытья посуды 5 л',
     whatsappText: 'Здравствуйте! Хочу заказать Гель для посуды (5 л)',
+    keywords: 'моющее средство посуда мыло хозтовары soap',
   },
   {
     id: 'house-2',
@@ -243,5 +259,6 @@ export const products: Product[] = [
     image: images.household,
     imageAlt: 'Бумажные полотенца и салфетки',
     whatsappText: 'Здравствуйте! Хочу заказать Салфетки Z-сложения',
+    keywords: 'бумага полотенца хозтовары кагаз paper napkins',
   },
 ]

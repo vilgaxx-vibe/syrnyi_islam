@@ -10,18 +10,18 @@ import { HomePage } from './components/HomePage'
 import { HorecaPage } from './components/HorecaPage'
 import { LegalPage } from './components/LegalPage'
 import { Toast } from './components/Toast'
-import type { Navigate, View } from './components/navigation'
 import type { Product } from './data/products'
 import { useI18n } from './i18n'
 import { ClosingContext, exitDelay } from './lib/motion'
 import { readConsent, saveConsent, type Consent } from './lib/storage'
 import { useCart } from './lib/useCart'
+import { useView } from './lib/useView'
 
 type Overlay = 'cart' | 'checkout' | 'callback' | 'cookies' | null
 
 export default function App() {
   const { t } = useI18n()
-  const [view, setView] = useState<View>('home')
+  const { view, navigate } = useView()
   const [overlay, setOverlay] = useState<Overlay>(null)
   const [closing, setClosing] = useState(false)
   const closeTimer = useRef<number | undefined>(undefined)
@@ -37,20 +37,6 @@ export default function App() {
     },
     [],
   )
-
-  const navigate: Navigate = (nextView, sectionId) => {
-    // Внутри страницы прокрутка плавная, при смене страницы мгновенная.
-    const behavior: ScrollBehavior = nextView === view ? 'auto' : 'instant'
-    setView(nextView)
-    // Два кадра: раздел должен успеть появиться после смены страницы.
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => {
-        const section = sectionId && document.getElementById(sectionId)
-        if (section) section.scrollIntoView({ behavior })
-        else window.scrollTo({ top: 0, behavior })
-      }),
-    )
-  }
 
   const addToCart = (product: Product) => {
     cart.changeQty(product.id, 1)

@@ -27,7 +27,11 @@ export function CookieBanner({ visible, onChoose, onOpenSettings }: CookieBanner
           <button type="button" className={`${button.primary} px-4`} onClick={() => onChoose({ remember: true })}>
             {t('Принять')}
           </button>
-          <button type="button" className={`${button.secondary} px-2 text-sm whitespace-nowrap sm:px-4`} onClick={() => onChoose({ remember: false })}>
+          <button
+            type="button"
+            className={`${button.secondary} px-2 text-sm whitespace-nowrap sm:px-4`}
+            onClick={() => onChoose({ remember: false })}
+          >
             {t('Только нужные')}
           </button>
           <button
