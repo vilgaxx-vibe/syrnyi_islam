@@ -1,72 +1,80 @@
-import { MessageCircle, ShoppingCart } from 'lucide-react';
-import { Product } from '../types';
-import { buildWhatsAppUrl, formatSom } from '../utils/format';
-import { SafeImage } from './SafeImage';
+import { MessageCircle } from 'lucide-react'
+import { useRef } from 'react'
+import { useI18n } from '../i18n'
+import type { Product } from '../data/products'
+import { whatsappLink } from '../lib/whatsapp'
+import { QtyStepper } from './ui/QtyStepper'
+import { SafeImage } from './ui/SafeImage'
+import { button, card } from './ui/styles'
 
 interface ProductCardProps {
-  product: Product;
-  cartQty: number;
-  onAddToCart: (product: Product) => void;
+  product: Product
+  qty: number
+  onAdd: () => void
+  onChangeQty: (delta: number) => void
 }
 
-export function ProductCard({
-  product,
-  cartQty,
-  onAddToCart,
-}: ProductCardProps) {
+export function ProductCard({ product, qty, onAdd, onChangeQty }: ProductCardProps) {
+  const { t, price } = useI18n()
+  const name = t(product.name)
+  const actions = useRef<HTMLDivElement>(null)
+
+  // Кнопка и счётчик заменяют друг друга: возвращаем фокус, чтобы клавиатура не теряла место.
+  const keepFocus = (action: () => void) => {
+    action()
+    requestAnimationFrame(() => {
+      if (document.activeElement === document.body)
+        actions.current?.querySelector<HTMLElement>('button:last-of-type')?.focus()
+    })
+  }
+
   return (
-    <article className="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden flex flex-col justify-between">
-      <div>
-        <div className="relative bg-light-surface-container-low">
-          <SafeImage
-            src={product.image}
-            alt={product.imageAlt}
-            className="w-full h-44 object-cover"
-          />
-          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-fresh-green text-on-fresh-green font-label text-label-sm">
-            Цена опт / розница
-          </span>
-        </div>
-        <div className="p-gutter-md flex flex-col gap-gutter-xs">
-          <span className="font-label text-label-sm text-light-on-surface-variant">
-            {product.pack}
-          </span>
-          <h3 className="font-headline text-title-lg text-light-on-surface">
-            {product.name}
-          </h3>
-          <p className="font-body text-body-sm text-light-on-surface-variant">
-            {product.description}
+    <article
+      className={`${card} group relative flex h-full flex-col overflow-hidden transition-[border-color,box-shadow,translate] duration-500 ease-smooth hover:-translate-y-1 hover:border-gray-300 hover:shadow-card`}
+    >
+      <SafeImage src={product.image} alt={t(product.imageAlt)} className="aspect-[4/3] w-full" />
+      <a
+        href={whatsappLink(product.whatsappText)}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t('Заказать {name} в WhatsApp', { name })}
+        title={t('Заказать в WhatsApp')}
+        className={`${button.icon} absolute top-2 right-2 bg-white shadow-card`}
+      >
+        <MessageCircle className="size-5" aria-hidden />
+      </a>
+      <div className="flex flex-1 flex-col p-3 sm:p-4">
+        <p className="text-xs text-muted sm:text-sm">{t(product.pack)}</p>
+        <h3 className="mt-1 text-[15px] leading-snug font-semibold sm:text-[17px]">{name}</h3>
+        <p className="mt-1.5 text-[13px] leading-snug text-muted sm:text-sm">{t(product.description)}</p>
+        <div className="mt-auto pt-4 tabular-nums">
+          <p className="font-display text-xl font-extrabold whitespace-nowrap sm:text-2xl">
+            {price(product.wholesalePrice)}
           </p>
-          <div className="flex items-baseline gap-gutter-sm pt-2 tabular-nums">
-            <span className="font-headline text-headline-md text-fresh-green">
-              {formatSom(product.retailPrice)}
-            </span>
-            <span className="font-body text-body-sm text-cheese-amber-deep">
-              опт: {formatSom(product.wholesalePrice)}
-            </span>
-          </div>
+          <p className="text-sm text-muted">
+            {t('розница:')} <span className="whitespace-nowrap">{price(product.retailPrice)}</span>
+          </p>
+        </div>
+        <div ref={actions} className="mt-3">
+          {qty > 0 ? (
+            <QtyStepper
+              name={name}
+              qty={qty}
+              onChange={(delta) => keepFocus(() => onChangeQty(delta))}
+              className="min-h-12 w-full animate-fade"
+            />
+          ) : (
+            <button
+              type="button"
+              onClick={() => keepFocus(onAdd)}
+              aria-label={t('В корзину: {name}', { name })}
+              className={`${button.primary} w-full animate-fade px-2`}
+            >
+              {t('В корзину')}
+            </button>
+          )}
         </div>
       </div>
-
-      <footer className="p-gutter-md pt-0 flex items-center gap-gutter-sm">
-        <button
-          type="button"
-          onClick={() => onAddToCart(product)}
-          className="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-md bg-fresh-green text-on-fresh-green font-label text-label-md hover:bg-fresh-green-deep active:scale-[0.98] transition-all duration-state-change whitespace-nowrap"
-        >
-          <ShoppingCart className="w-4 h-4 shrink-0" aria-hidden="true" />
-          <span>{cartQty > 0 ? `В корзине (${cartQty})` : 'В корзину'}</span>
-        </button>
-        <a
-          href={buildWhatsAppUrl(product.whatsappText)}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Заказать ${product.name} в WhatsApp`}
-          className="w-10 h-10 rounded-md bg-cheese-amber-soft text-on-cheese-amber hover:bg-cheese-amber-tint flex items-center justify-center shrink-0 transition-colors duration-state-change"
-        >
-          <MessageCircle className="w-4 h-4" aria-hidden="true" />
-        </a>
-      </footer>
     </article>
-  );
+  )
 }

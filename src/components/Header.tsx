@@ -1,289 +1,143 @@
-import { useState } from 'react';
-import {
-  ArrowLeft,
-  Camera,
-  Clock,
-  MapPin,
-  Menu,
-  MessageCircle,
-  Phone,
-  ShoppingBag,
-  X,
-} from 'lucide-react';
-import { AppView } from '../types';
-import { STORE_INFO } from '../utils/format';
+import { Menu, Phone, ShoppingBag, X } from 'lucide-react'
+import { useState } from 'react'
+import { useI18n } from '../i18n'
+import { site } from '../data/site'
+import { LanguageSwitcher } from './LanguageSwitcher'
+import { Logo } from './Logo'
+import { navItems, type Navigate, type View } from './navigation'
+import { button } from './ui/styles'
 
 interface HeaderProps {
-  view: AppView;
-  cartCount: number;
-  onNavigate: (view: AppView, sectionId?: string) => void;
-  onOpenCallback: () => void;
-  onOpenCart: () => void;
+  view: View
+  cartCount: number
+  onNavigate: Navigate
+  onOpenCallback: () => void
+  onOpenCart: () => void
 }
 
-export function Header({
-  view,
-  cartCount,
-  onNavigate,
-  onOpenCallback,
-  onOpenCart,
-}: HeaderProps) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+export function Header({ view, cartCount, onNavigate, onOpenCallback, onOpenCart }: HeaderProps) {
+  const { t } = useI18n()
+  const [menuOpen, setMenuOpen] = useState(false)
 
-  const handleNavClick = (targetView: AppView, sectionId?: string) => {
-    setMobileMenuOpen(false);
-    onNavigate(targetView, sectionId);
-  };
+  const go: Navigate = (nextView, section) => {
+    setMenuOpen(false)
+    onNavigate(nextView, section)
+  }
 
   return (
-    <header className="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
-      {/* Top info bar for desktop */}
-      <div className="hidden lg:block bg-light-surface-container-low border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-gutter-xl py-2 flex items-center justify-between gap-gutter-md">
-          <div className="flex items-center gap-gutter-lg text-light-on-surface-variant font-body text-body-sm">
-            <span className="inline-flex items-center gap-gutter-xs">
-              <MapPin
-                className="w-4 h-4 text-fresh-green shrink-0"
-                aria-hidden="true"
-              />
-              <span>{STORE_INFO.address}</span>
-            </span>
-            <span className="inline-flex items-center gap-gutter-xs">
-              <Clock
-                className="w-4 h-4 text-fresh-green shrink-0"
-                aria-hidden="true"
-              />
-              <span>{STORE_INFO.schedule}</span>
-            </span>
-          </div>
-          <div className="flex items-center gap-gutter-md">
-            <a
-              href={STORE_INFO.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface hover:text-fresh-green transition-colors duration-state-change whitespace-nowrap shrink-0"
-            >
-              <Camera
-                className="w-4 h-4 text-cheese-amber-deep shrink-0"
-                aria-hidden="true"
-              />
-              <span>{STORE_INFO.instagramHandle}</span>
-            </a>
-            <a
-              href={STORE_INFO.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-gutter-xs font-label text-label-md text-fresh-green hover:text-fresh-green-deep transition-colors duration-state-change whitespace-nowrap shrink-0"
-            >
-              <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>WhatsApp</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Main navigation */}
-      <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl py-3 flex items-center justify-between gap-gutter-md">
-        {/* Logo */}
+    <header className="sticky top-0 z-40 border-b border-line bg-canvas">
+      <div className="page flex h-16 items-center justify-between gap-4">
         <button
           type="button"
-          onClick={() => handleNavClick('home')}
-          className="inline-flex items-center gap-gutter-sm shrink-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fresh-green rounded-md"
+          onClick={() => go('home')}
+          className="flex min-h-11 items-center gap-3 rounded-control text-left"
         >
-          <div className="w-10 h-10 rounded-md bg-cheese-amber flex items-center justify-center shadow-sm">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path
-                d="M3 16.5L13.5 5.5C17.5 6.8 20.5 10.2 21 14.5V18.5C21 19.05 20.55 19.5 20 19.5H4C3.45 19.5 3 19.05 3 18.5V16.5Z"
-                fill="#FFFDF8"
-                stroke="#2A1700"
-                strokeWidth="1.8"
-                strokeLinejoin="round"
-              />
-              <circle cx="10.5" cy="14.5" r="1.5" fill="#F59E0B" />
-              <circle cx="15.5" cy="12" r="1.2" fill="#F59E0B" />
-              <circle cx="16.5" cy="16" r="1" fill="#F59E0B" />
-            </svg>
-          </div>
-          <div className="flex flex-col">
-            <span className="font-headline text-title-lg text-light-on-surface leading-none whitespace-nowrap">
-              {STORE_INFO.name}
-            </span>
-            <span className="font-label text-label-sm text-fresh-green whitespace-nowrap">
-              {STORE_INFO.tagline}
-            </span>
-          </div>
+          <Logo />
+          <span>
+            <span className="block font-display text-lg leading-tight font-extrabold">{t(site.name)}</span>
+            <span className="hidden text-xs text-muted sm:block">{t(site.tagline)}</span>
+          </span>
         </button>
 
-        {/* Desktop nav */}
-        <nav
-          className="hidden md:flex items-center gap-gutter-lg"
-          aria-label="Основная навигация"
-        >
-          <button
-            type="button"
-            onClick={() => handleNavClick('home', 'catalog')}
-            className="font-label text-label-lg text-light-on-surface hover:text-fresh-green transition-colors duration-state-change whitespace-nowrap shrink-0"
-          >
-            Каталог
-          </button>
-          <button
-            type="button"
-            onClick={() => handleNavClick('horeca')}
-            className={`font-label text-label-lg transition-colors duration-state-change whitespace-nowrap shrink-0 ${
-              view === 'horeca'
-                ? 'text-fresh-green'
-                : 'text-light-on-surface hover:text-fresh-green'
-            }`}
-          >
-            Опт / HoReCa
-          </button>
-          <button
-            type="button"
-            onClick={() => handleNavClick('home', 'delivery')}
-            className="font-label text-label-lg text-light-on-surface hover:text-fresh-green transition-colors duration-state-change whitespace-nowrap shrink-0"
-          >
-            Доставка
-          </button>
-          <button
-            type="button"
-            onClick={() => handleNavClick('home', 'contacts')}
-            className="font-label text-label-lg text-light-on-surface hover:text-fresh-green transition-colors duration-state-change whitespace-nowrap shrink-0"
-          >
-            Контакты
-          </button>
+        <nav aria-label={t('Основная навигация')} className="hidden gap-1 xl:flex">
+          {navItems.map((item) => {
+            const current = view === 'horeca' && item.view === 'horeca'
+            return (
+              <button
+                key={item.label}
+                type="button"
+                onClick={() => go(item.view, item.section)}
+                aria-current={current ? 'page' : undefined}
+                className={`min-h-11 rounded-control px-3 text-[15px] font-medium whitespace-nowrap transition-[background-color,border-color,color,scale] duration-300 ease-smooth active:scale-95 hover:bg-subtle hover:text-brand ${current ? 'text-brand' : ''}`}
+              >
+                {t(item.label)}
+              </button>
+            )
+          })}
         </nav>
 
-        {/* Header actions */}
-        <div className="flex items-center gap-gutter-sm shrink-0">
-          {view === 'horeca' ? (
-            <button
-              type="button"
-              onClick={() => handleNavClick('home')}
-              className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change whitespace-nowrap shrink-0"
-            >
-              <ArrowLeft
-                className="w-4 h-4 text-fresh-green shrink-0"
-                aria-hidden="true"
-              />
-              <span>На главную</span>
-            </button>
-          ) : (
-            <>
-              <button
-                type="button"
-                onClick={onOpenCallback}
-                className="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change whitespace-nowrap shrink-0"
+        <div className="flex items-center gap-1.5 whitespace-nowrap sm:gap-3">
+          <button type="button" onClick={onOpenCallback} className={`${button.link} max-md:hidden`}>
+            <Phone className="size-4" aria-hidden />
+            {t('Заказать звонок')}
+          </button>
+          <LanguageSwitcher />
+          <button
+            type="button"
+            onClick={onOpenCart}
+            aria-label={t('Открыть корзину, товаров: {n}', { n: cartCount })}
+            className="flex min-h-11 items-center gap-2 rounded-control border border-line bg-white px-3 text-[15px] font-semibold transition-[background-color,border-color,color,scale] duration-300 ease-smooth active:scale-95 hover:border-brand hover:text-brand sm:px-4"
+          >
+            <ShoppingBag className="size-5" aria-hidden />
+            <span className="hidden sm:inline">{t('Корзина')}</span>
+            {cartCount > 0 && (
+              <span
+                key={cartCount}
+                className="min-w-6 animate-pop rounded-full bg-brand px-1.5 text-center text-sm leading-6 text-white tabular-nums"
               >
-                <Phone
-                  className="w-4 h-4 text-fresh-green shrink-0"
-                  aria-hidden="true"
-                />
-                <span>Заказать звонок</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={onOpenCart}
-                aria-label="Открыть корзину"
-                className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded-md bg-fresh-green text-on-fresh-green font-label text-label-md shadow-sm hover:bg-fresh-green-deep transition-colors duration-state-change whitespace-nowrap shrink-0"
-              >
-                <ShoppingBag className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span className="hidden sm:inline">Корзина</span>
-                <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-cheese-amber text-on-cheese-amber font-label text-label-sm tabular-nums">
-                  {cartCount}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen((prev) => !prev)}
-                aria-label={mobileMenuOpen ? 'Закрыть меню' : 'Открыть меню'}
-                aria-expanded={mobileMenuOpen}
-                className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change shrink-0"
-              >
-                {mobileMenuOpen ? (
-                  <X className="w-5 h-5" aria-hidden="true" />
-                ) : (
-                  <Menu className="w-5 h-5" aria-hidden="true" />
-                )}
-              </button>
-            </>
-          )}
+                {cartCount}
+              </span>
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-label={t(menuOpen ? 'Закрыть меню' : 'Открыть меню')}
+            aria-expanded={menuOpen}
+            className={`${button.icon} xl:hidden`}
+          >
+            {menuOpen ? (
+              <X key="close" className="size-6 animate-pop" aria-hidden />
+            ) : (
+              <Menu key="menu" className="size-6 animate-pop" aria-hidden />
+            )}
+          </button>
         </div>
       </div>
 
-      {/* Mobile dropdown menu */}
-      {view === 'home' && mobileMenuOpen && (
-        <div className="md:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-md">
-          <div className="flex flex-col gap-gutter-sm">
-            <button
-              type="button"
-              onClick={() => handleNavClick('home', 'catalog')}
-              className="py-2 text-left font-label text-label-lg text-light-on-surface"
-            >
-              Каталог
-            </button>
-            <button
-              type="button"
-              onClick={() => handleNavClick('horeca')}
-              className="py-2 text-left font-label text-label-lg text-light-on-surface"
-            >
-              Опт / HoReCa
-            </button>
-            <button
-              type="button"
-              onClick={() => handleNavClick('home', 'delivery')}
-              className="py-2 text-left font-label text-label-lg text-light-on-surface"
-            >
-              Доставка
-            </button>
-            <button
-              type="button"
-              onClick={() => handleNavClick('home', 'contacts')}
-              className="py-2 text-left font-label text-label-lg text-light-on-surface"
-            >
-              Контакты
-            </button>
-            <div className="pt-2 border-t border-light-outline-variant flex flex-col gap-gutter-sm">
-              <div className="flex items-center gap-gutter-xs text-light-on-surface-variant font-body text-body-sm">
-                <Clock
-                  className="w-4 h-4 text-fresh-green shrink-0"
-                  aria-hidden="true"
-                />
-                <span>Ежедневно 08:00–18:30</span>
-              </div>
-              <div className="grid grid-cols-2 gap-gutter-sm">
-                <a
-                  href={STORE_INFO.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-gutter-xs py-2.5 px-gutter-sm rounded-md bg-cheese-amber-soft text-on-cheese-amber font-label text-label-md"
-                >
-                  Instagram
-                </a>
-                <a
-                  href={STORE_INFO.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-gutter-xs py-2.5 px-gutter-sm rounded-md bg-fresh-green-soft text-fresh-green-deep font-label text-label-md"
-                >
-                  WhatsApp
-                </a>
-              </div>
+      <div
+        inert={!menuOpen}
+        className={`absolute inset-x-0 top-full -z-10 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-canvas shadow-card transition-[opacity,translate,visibility] duration-300 ease-smooth xl:hidden ${
+          menuOpen ? '' : 'invisible -translate-y-3 opacity-0'
+        }`}
+      >
+        <div className="page py-4">
+          <nav aria-label={t('Меню')} className="flex flex-col">
+            {navItems.map((item) => (
               <button
+                key={item.label}
                 type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenCallback();
-                }}
-                className="w-full py-2.5 rounded-md bg-cheese-amber text-on-cheese-amber font-label text-label-lg"
+                onClick={() => go(item.view, item.section)}
+                className="min-h-12 border-b border-line text-left text-lg font-medium transition-[color,padding] duration-300 ease-smooth hover:pl-2 hover:text-brand active:pl-2 active:text-brand"
               >
-                Заказать звонок
+                {t(item.label)}
               </button>
-            </div>
+            ))}
+          </nav>
+          <button
+            type="button"
+            className={`${button.secondary} mt-5 w-full`}
+            onClick={() => {
+              setMenuOpen(false)
+              onOpenCallback()
+            }}
+          >
+            <Phone className="size-4" aria-hidden />
+            {t('Заказать звонок')}
+          </button>
+          <div className="mt-3 flex flex-wrap items-center gap-x-6 text-sm text-muted">
+            <span>
+              {t('Ежедневно')} {site.scheduleShort}
+            </span>
+            <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" className={button.link}>
+              Instagram
+            </a>
+            <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" className={button.link}>
+              WhatsApp
+            </a>
           </div>
         </div>
-      )}
+      </div>
     </header>
-  );
+  )
 }

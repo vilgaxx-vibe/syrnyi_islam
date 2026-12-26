@@ -1,359 +1,222 @@
-import { FormEvent, useState } from 'react';
-import {
-  CheckCircle2,
-  FileText,
-  Headphones,
-  MessageCircle,
-  Phone,
-} from 'lucide-react';
-import {
-  HORECA_BUSINESS_TYPES,
-  HORECA_CATEGORIES,
-  HORECA_FREQUENCIES,
-  IMAGES,
-} from '../data/products';
-import {
-  buildHorecaWhatsAppMessage,
-  buildWhatsAppUrl,
-  STORE_INFO,
-} from '../utils/format';
-import { SafeImage } from './SafeImage';
+import { ArrowLeft, Check } from 'lucide-react'
+import { useState } from 'react'
+import { useI18n } from '../i18n'
+import { images } from '../data/images'
+import { businessTypes, horecaCategories, purchaseFrequencies } from '../data/options'
+import { site } from '../data/site'
+import { horecaLink, openWhatsApp, type HorecaRequest } from '../lib/whatsapp'
+import type { Navigate } from './navigation'
+import { Field, PhoneField, TextField } from './ui/Field'
+import { SafeImage } from './ui/SafeImage'
+import { SentNotice } from './ui/SentNotice'
+import { arrow, button, card, choice, input } from './ui/styles'
 
-interface HorecaPageProps {
-  onGoToCatalog: () => void;
+const emptyRequest: HorecaRequest = {
+  businessType: businessTypes[0].value,
+  categories: [horecaCategories[0]],
+  name: '',
+  phone: '',
+  company: '',
+  frequency: purchaseFrequencies[1],
+  note: '',
 }
 
-export function HorecaPage({ onGoToCatalog }: HorecaPageProps) {
-  const [bizType, setBizType] = useState(HORECA_BUSINESS_TYPES[0].value);
-  const [selectedCategories, setSelectedCategories] = useState<string[]>([
-    HORECA_CATEGORIES[0],
-  ]);
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [company, setCompany] = useState('');
-  const [frequency, setFrequency] = useState(HORECA_FREQUENCIES[1]);
-  const [note, setNote] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+const priceIncludes = [
+  'Оптовые цены от 1 упаковки и спеццены на объем',
+  'Наличие сыров для пиццы, бургеров, роллов и выпечки',
+  'Условия доставки по Ошу и оплаты по QR / безналу',
+]
 
-  const toggleCategory = (cat: string) => {
-    setSelectedCategories((prev) =>
-      prev.includes(cat) ? prev.filter((item) => item !== cat) : [...prev, cat],
-    );
-  };
+export function HorecaPage({ onNavigate }: { onNavigate: Navigate }) {
+  const { t } = useI18n()
+  const [request, setRequest] = useState(emptyRequest)
+  const [sentLink, setSentLink] = useState('')
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
-
-  const handleReset = () => {
-    setBizType(HORECA_BUSINESS_TYPES[0].value);
-    setSelectedCategories([HORECA_CATEGORIES[0]]);
-    setName('');
-    setPhone('');
-    setCompany('');
-    setFrequency(HORECA_FREQUENCIES[1]);
-    setNote('');
-    setSubmitted(false);
-  };
-
-  const whatsappHref = buildWhatsAppUrl(
-    buildHorecaWhatsAppMessage({
-      bizType,
-      company,
-      name,
-      phone,
-      frequency,
-      categories: selectedCategories,
-      note,
-    }),
-  );
+  const update = (patch: Partial<HorecaRequest>) => setRequest((current) => ({ ...current, ...patch }))
+  const toggleCategory = (category: string) =>
+    update({
+      categories: request.categories.includes(category)
+        ? request.categories.filter((item) => item !== category)
+        : [...request.categories, category],
+    })
 
   return (
-    <main className="flex-1 py-gutter-lg md:py-section-sm">
-      <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-start">
-          {/* Left column: Wholesale advantages and price list preview */}
-          <div className="lg:col-span-5 flex flex-col gap-gutter-lg">
-            <div className="flex flex-col gap-gutter-sm">
-              <span className="inline-flex items-center self-start gap-gutter-xs px-3 py-1 rounded-full bg-cheese-amber-soft text-on-cheese-amber font-label text-label-md">
-                B2B и HoReCa отдел в г. Ош
-              </span>
-              <h1 className="font-headline text-display-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
-                Запрос оптового прайс-листа для бизнеса
-              </h1>
-              <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                Заполните короткую анкету — мы подберем персональные оптовые цены под ваше заведение и отправим актуальный прайс-лист в WhatsApp за 10 минут.
-              </p>
-            </div>
+    <main className="flex-1 animate-fade pt-4 pb-14 md:pt-8 md:pb-24">
+      <div className="page">
+        <button type="button" onClick={() => onNavigate('home')} className={button.link}>
+          <ArrowLeft className={`${arrow} group-hover/link:-translate-x-1`} aria-hidden />
+          {t('На главную')}
+        </button>
 
-            <div className="rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
-              <SafeImage
-                src={IMAGES.horecaKitchen}
-                alt="Поставки продуктов для кафе и ресторанов в Оше"
-                className="w-full h-52 object-cover"
-              />
-              <div className="p-gutter-md bg-light-surface-container-lowest border-t border-light-outline-variant flex flex-col gap-gutter-sm">
-                <h2 className="font-headline text-title-lg text-light-on-surface">
-                  Что вы получите в прайсе:
-                </h2>
-                <div className="flex flex-col gap-gutter-xs">
-                  <div className="flex items-start gap-gutter-xs">
-                    <CheckCircle2
-                      className="w-4 h-4 text-fresh-green shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <span className="font-body text-body-sm text-light-on-surface">
-                      Оптовые цены от 1 упаковки и спеццены на объем
-                    </span>
-                  </div>
-                  <div className="flex items-start gap-gutter-xs">
-                    <CheckCircle2
-                      className="w-4 h-4 text-fresh-green shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <span className="font-body text-body-sm text-light-on-surface">
-                      Наличие сыров для пиццы, бургеров, роллов и выпечки
-                    </span>
-                  </div>
-                  <div className="flex items-start gap-gutter-xs">
-                    <CheckCircle2
-                      className="w-4 h-4 text-fresh-green shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <span className="font-body text-body-sm text-light-on-surface">
-                      Условия утреннего развоза по Ошу и оплаты по QR / безналу
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-md">
-              <div className="w-11 h-11 rounded-md bg-fresh-green-soft text-fresh-green-deep flex items-center justify-center shrink-0">
-                <Headphones className="w-5 h-5" aria-hidden="true" />
-              </div>
-              <div>
-                <p className="font-label text-label-md text-light-on-surface">
-                  Срочный запрос?
-                </p>
-                <p className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
-                  Напишите напрямую менеджеру: {STORE_INFO.phoneDisplay}
-                </p>
-              </div>
-            </div>
+        <div className="mt-4 grid items-start gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-14">
+          <div>
+            <p className="text-sm font-semibold text-brand">{t('Отдел для кафе и бизнеса в г. Ош')}</p>
+            <h1 className="title-2 mt-3">{t('Запрос оптового прайс-листа для бизнеса')}</h1>
+            <p className="mt-4 leading-relaxed text-muted">
+              {t(
+                'Заполните короткую анкету — мы подберем персональные оптовые цены под ваше заведение и отправим актуальный прайс-лист в WhatsApp за 10 минут.',
+              )}
+            </p>
+            <SafeImage
+              eager
+              src={images.horecaKitchen}
+              alt={t('Поставки продуктов для кафе и ресторанов в Оше')}
+              className="mt-7 aspect-[16/9] w-full rounded-card max-lg:hidden"
+            />
+            <h2 className="mt-7 font-semibold">{t('Что вы получите в прайсе:')}</h2>
+            <ul className="mt-3 space-y-2.5">
+              {priceIncludes.map((text) => (
+                <li key={text} className="flex gap-3">
+                  <Check className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden />
+                  {t(text)}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 border-t border-line pt-5 text-muted">
+              <span className="font-semibold text-ink">{t('Срочный запрос?')}</span> {t('Напишите напрямую менеджеру:')}{' '}
+              <a
+                href={site.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${button.link} whitespace-nowrap`}
+              >
+                {site.phoneDisplay}
+              </a>
+            </p>
           </div>
 
-          {/* Right column: Extended HoReCa request form */}
-          <div className="lg:col-span-7">
-            <div className="p-gutter-lg md:p-gutter-xl rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
-              {submitted ? (
-                <div className="py-gutter-xl flex flex-col items-center text-center gap-gutter-md">
-                  <div className="w-14 h-14 rounded-full bg-fresh-green-soft text-fresh-green flex items-center justify-center">
-                    <CheckCircle2 className="w-7 h-7" aria-hidden="true" />
-                  </div>
-                  <h2 className="font-headline text-headline-md text-light-on-surface">
-                    Заявка на прайс принята!
-                  </h2>
-                  <p className="font-body text-body-md text-light-on-surface-variant max-w-md">
-                    Менеджер оптового отдела «Сырный» уже формирует актуальный прайс-лист и отправит его вам в WhatsApp в течение 10 минут.
-                  </p>
-                  <div className="flex flex-wrap items-center justify-center gap-gutter-sm pt-2">
-                    <button
-                      type="button"
-                      onClick={handleReset}
-                      className="px-gutter-lg py-2.5 rounded-md bg-light-surface-container-low text-light-on-surface font-label text-label-lg hover:bg-light-surface-container transition-colors"
-                    >
-                      Отправить еще одну
-                    </button>
-                    <button
-                      type="button"
-                      onClick={onGoToCatalog}
-                      className="px-gutter-lg py-2.5 rounded-md bg-fresh-green text-on-fresh-green font-label text-label-lg hover:bg-fresh-green-deep transition-colors"
-                    >
-                      Перейти в каталог
-                    </button>
-                  </div>
+          <div className={`${card} p-5 sm:p-8`}>
+            {sentLink ? (
+              <SentNotice
+                title={t('Заявка готова к отправке')}
+                text={t('Менеджер ответит там же и пришлёт прайс.')}
+                link={sentLink}
+              >
+                <div className="flex flex-wrap justify-center gap-3">
+                  <button type="button" className={button.primary} onClick={() => onNavigate('home', 'catalog')}>
+                    {t('Перейти в каталог')}
+                  </button>
+                  <button
+                    type="button"
+                    className={button.secondary}
+                    onClick={() => {
+                      setRequest(emptyRequest)
+                      setSentLink('')
+                    }}
+                  >
+                    {t('Отправить еще одну')}
+                  </button>
                 </div>
-              ) : (
-                <form
-                  onSubmit={handleSubmit}
-                  className="flex flex-col gap-gutter-lg"
-                >
-                  {/* Step 1: Business format */}
-                  <div className="flex flex-col gap-gutter-sm">
-                    <span className="font-label text-label-lg text-light-on-surface">
-                      1. Формат вашего бизнеса
-                    </span>
-                    <div
-                      className="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm"
-                      role="radiogroup"
-                      aria-label="Формат бизнеса"
-                    >
-                      {HORECA_BUSINESS_TYPES.map((type) => {
-                        const selected = bizType === type.value;
-                        return (
-                          <button
-                            key={type.id}
-                            type="button"
-                            role="radio"
-                            aria-checked={selected}
-                            onClick={() => setBizType(type.value)}
-                            className={`px-3 py-2.5 rounded-md font-label text-label-md text-center transition-colors duration-state-change ${
-                              selected
-                                ? 'bg-fresh-green text-on-fresh-green'
-                                : 'bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container'
-                            }`}
-                          >
-                            {type.label}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Step 2: Categories of interest */}
-                  <div className="flex flex-col gap-gutter-sm">
-                    <span className="font-label text-label-lg text-light-on-surface">
-                      2. Какие категории товаров интересуют?
-                    </span>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
-                      {HORECA_CATEGORIES.map((category) => (
-                        <label
-                          key={category}
-                          className="flex items-center gap-gutter-sm p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant cursor-pointer hover:border-fresh-green transition-colors"
-                        >
-                          <input
-                            type="checkbox"
-                            checked={selectedCategories.includes(category)}
-                            onChange={() => toggleCategory(category)}
-                            className="w-4 h-4 rounded text-fresh-green accent-fresh-green focus:ring-fresh-green"
-                          />
-                          <span className="font-body text-body-sm text-light-on-surface">
-                            {category}
-                          </span>
-                        </label>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Step 3: Contact details */}
-                  <div className="flex flex-col gap-gutter-md">
-                    <span className="font-label text-label-lg text-light-on-surface">
-                      3. Контактные данные
-                    </span>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-                      <label className="flex flex-col gap-gutter-xs">
-                        <span className="font-label text-label-md text-light-on-surface">
-                          Ваше имя *
-                        </span>
+              </SentNotice>
+            ) : (
+              <form
+                className="flex flex-col gap-8"
+                onSubmit={(event) => {
+                  event.preventDefault()
+                  const link = horecaLink(request)
+                  openWhatsApp(link)
+                  setSentLink(link)
+                }}
+              >
+                <fieldset>
+                  <legend className="mb-4 text-lg font-semibold">{t('1. Формат вашего бизнеса')}</legend>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {businessTypes.map(({ label, value }) => (
+                      <label key={value} className={choice}>
                         <input
-                          type="text"
-                          required
-                          value={name}
-                          onChange={(e) => setName(e.target.value)}
-                          placeholder="Например, Бектур"
-                          className="w-full px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-fresh-green focus:ring-2 focus:ring-fresh-green/20 focus:outline-none"
+                          type="radio"
+                          name="businessType"
+                          checked={request.businessType === value}
+                          onChange={() => update({ businessType: value })}
+                          className="size-4 shrink-0 accent-brand outline-none"
                         />
+                        {t(label)}
                       </label>
+                    ))}
+                  </div>
+                </fieldset>
 
-                      <label className="flex flex-col gap-gutter-xs">
-                        <span className="font-label text-label-md text-light-on-surface">
-                          Телефон / WhatsApp *
-                        </span>
-                        <div className="relative flex items-center">
-                          <Phone
-                            className="w-4 h-4 absolute left-3 text-light-on-surface-variant pointer-events-none"
-                            aria-hidden="true"
-                          />
-                          <input
-                            type="tel"
-                            required
-                            inputMode="tel"
-                            value={phone}
-                            onChange={(e) => setPhone(e.target.value)}
-                            placeholder="+996 (___) __-__-__"
-                            className="w-full pl-10 pr-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-fresh-green focus:ring-2 focus:ring-fresh-green/20 focus:outline-none"
-                          />
-                        </div>
-                      </label>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-                      <label className="flex flex-col gap-gutter-xs">
-                        <span className="font-label text-label-md text-light-on-surface">
-                          Название заведения *
-                        </span>
+                <fieldset>
+                  <legend className="mb-4 text-lg font-semibold">{t('2. Какие категории товаров интересуют?')}</legend>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {horecaCategories.map((category) => (
+                      <label key={category} className={choice}>
                         <input
-                          type="text"
-                          required
-                          value={company}
-                          onChange={(e) => setCompany(e.target.value)}
-                          placeholder="Кафе «Алай», Пиццерия..."
-                          className="w-full px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-fresh-green focus:ring-2 focus:ring-fresh-green/20 focus:outline-none"
+                          type="checkbox"
+                          checked={request.categories.includes(category)}
+                          onChange={() => toggleCategory(category)}
+                          className="size-4 shrink-0 accent-brand outline-none"
                         />
+                        {t(category)}
                       </label>
+                    ))}
+                  </div>
+                </fieldset>
 
-                      <label className="flex flex-col gap-gutter-xs">
-                        <span className="font-label text-label-md text-light-on-surface">
-                          Частота закупок
-                        </span>
-                        <select
-                          value={frequency}
-                          onChange={(e) => setFrequency(e.target.value)}
-                          className="w-full px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-fresh-green focus:ring-2 focus:ring-fresh-green/20 focus:outline-none"
-                        >
-                          {HORECA_FREQUENCIES.map((freq) => (
-                            <option key={freq} value={freq}>
-                              {freq}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
+                <fieldset>
+                  <legend className="mb-4 text-lg font-semibold">{t('3. Контактные данные')}</legend>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <TextField
+                      label={t('Ваше имя *')}
+                      name="name"
+                      autoComplete="name"
+                      required
+                      placeholder={t('Например, Бектур')}
+                      value={request.name}
+                      onValue={(name) => update({ name })}
+                    />
+                    <PhoneField
+                      label={t('Телефон / WhatsApp *')}
+                      required
+                      value={request.phone}
+                      onValue={(phone) => update({ phone })}
+                    />
+                    <TextField
+                      label={t('Название заведения *')}
+                      name="company"
+                      autoComplete="organization"
+                      required
+                      placeholder={t('Кафе «Алай», Пиццерия...')}
+                      value={request.company}
+                      onValue={(company) => update({ company })}
+                    />
+                    <Field label={t('Частота закупок')}>
+                      <select
+                        name="frequency"
+                        className={input}
+                        value={request.frequency}
+                        onChange={(event) => update({ frequency: event.target.value })}
+                      >
+                        {purchaseFrequencies.map((option) => (
+                          <option key={option} value={option}>
+                            {t(option)}
+                          </option>
+                        ))}
+                      </select>
+                    </Field>
+                    <div className="sm:col-span-2">
+                      <Field label={t('Комментарий или нужные позиции')}>
+                        <textarea
+                          name="note"
+                          rows={3}
+                          className={`${input} py-3`}
+                          placeholder={t('Например: интересует моцарелла для пиццы, масло фритюрное и куриное филе')}
+                          value={request.note}
+                          onChange={(event) => update({ note: event.target.value })}
+                        />
+                      </Field>
                     </div>
-
-                    <label className="flex flex-col gap-gutter-xs">
-                      <span className="font-label text-label-md text-light-on-surface">
-                        Комментарий или нужные позиции
-                      </span>
-                      <textarea
-                        rows={2}
-                        value={note}
-                        onChange={(e) => setNote(e.target.value)}
-                        placeholder="Например: интересует моцарелла для пиццы, масло фритюрное и куриное филе"
-                        className="w-full px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-fresh-green focus:ring-2 focus:ring-fresh-green/20 focus:outline-none"
-                      />
-                    </label>
                   </div>
+                </fieldset>
 
-                  {/* Submit buttons */}
-                  <div className="flex flex-col sm:flex-row gap-gutter-sm pt-2">
-                    <button
-                      type="submit"
-                      className="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-md bg-cheese-amber text-on-cheese-amber font-label text-label-lg shadow-sm hover:bg-cheese-amber-tint transition-colors duration-state-change whitespace-nowrap"
-                    >
-                      <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
-                      <span>Получить прайс-лист</span>
-                    </button>
-                    <a
-                      href={whatsappHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-md bg-fresh-green text-on-fresh-green font-label text-label-lg shadow-sm hover:bg-fresh-green-deep transition-colors duration-state-change whitespace-nowrap"
-                    >
-                      <MessageCircle
-                        className="w-4 h-4 shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>Отправить в WhatsApp</span>
-                    </a>
-                  </div>
-                </form>
-              )}
-            </div>
+                <button type="submit" className={`${button.primary} w-full`}>
+                  {t('Получить прайс-лист в WhatsApp')}
+                </button>
+              </form>
+            )}
           </div>
         </div>
       </div>
     </main>
-  );
+  )
 }

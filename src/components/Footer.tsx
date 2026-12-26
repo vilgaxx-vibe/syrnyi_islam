@@ -1,121 +1,77 @@
-import { AppView } from '../types';
-import { STORE_INFO } from '../utils/format';
+import { useI18n } from '../i18n'
+import { site } from '../data/site'
+import { Logo } from './Logo'
+import { navItems, type Navigate } from './navigation'
+
+const link =
+  'inline-flex min-h-11 items-center rounded-control text-left text-gray-200 underline decoration-transparent underline-offset-4 transition-[color,text-decoration-color,opacity] duration-300 hover:text-white hover:decoration-current active:opacity-60 focus-visible:outline-white'
 
 interface FooterProps {
-  compact?: boolean;
-  onNavigate?: (view: AppView, sectionId?: string) => void;
+  onNavigate: Navigate
+  onOpenCookieSettings: () => void
 }
 
-export function Footer({ compact = false, onNavigate }: FooterProps) {
-  if (compact) {
-    return (
-      <footer className="bg-graphite-ink text-light-on-primary py-section-sm">
-        <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-gutter-sm font-body text-body-sm text-light-outline">
-            <span>
-              © 2026 Маркет «Сырный», г. Ош, ул. Алайская, 35А (08:00–18:30)
-            </span>
-            <span>Наличные • Карты • Переводы • QR-оплата</span>
-          </div>
-        </div>
-      </footer>
-    );
-  }
-
+export function Footer({ onNavigate, onOpenCookieSettings }: FooterProps) {
+  const { t } = useI18n()
   return (
-    <footer className="bg-graphite-ink text-light-on-primary py-section-sm">
-      <div className="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg pb-gutter-xl border-b border-light-on-surface-variant/40">
-          <div className="md:col-span-5 flex flex-col gap-gutter-sm">
-            <div className="flex items-center gap-gutter-sm">
-              <div className="w-9 h-9 rounded-md bg-cheese-amber text-on-cheese-amber flex items-center justify-center font-headline text-title-lg">
-                С
-              </div>
-              <span className="font-headline text-title-lg">{STORE_INFO.name}</span>
+    <footer className="bg-ink text-gray-300">
+      <div className="page py-12">
+        <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1.2fr]">
+          <div>
+            <div className="flex items-center gap-3">
+              <Logo />
+              <span className="font-display text-xl font-extrabold text-white">{t(site.name)}</span>
             </div>
-            <p className="font-body text-body-sm text-light-outline max-w-prose">
-              Оптово-розничный продуктовый маркет в городе Ош. Оптовые цены даже при покупке от 1 единицы.
+            <p className="mt-4 max-w-sm leading-relaxed">
+              {t('Оптово-розничный продуктовый маркет в городе Ош. Оптовые цены даже при покупке от 1 единицы.')}
             </p>
           </div>
-
-          <div className="md:col-span-3 flex flex-col items-start gap-gutter-xs">
-            <span className="font-label text-label-md text-cheese-amber mb-1">
-              Навигация
-            </span>
-            <button
-              type="button"
-              onClick={() => onNavigate?.('home', 'catalog')}
-              className="font-body text-body-sm text-light-outline hover:text-light-on-primary transition-colors"
-            >
-              Каталог
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate?.('horeca')}
-              className="font-body text-body-sm text-light-outline hover:text-light-on-primary transition-colors"
-            >
-              Опт / HoReCa
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate?.('home', 'delivery')}
-              className="font-body text-body-sm text-light-outline hover:text-light-on-primary transition-colors"
-            >
-              Доставка и оплата
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate?.('home', 'contacts')}
-              className="font-body text-body-sm text-light-outline hover:text-light-on-primary transition-colors"
-            >
-              Контакты
-            </button>
-          </div>
-
-          <div className="md:col-span-4 flex flex-col gap-gutter-xs">
-            <span className="font-label text-label-md text-cheese-amber mb-1">
-              Контакты
-            </span>
-            <span className="font-body text-body-sm text-light-outline">
-              {STORE_INFO.address}
-            </span>
-            <span className="font-body text-body-sm text-light-outline tabular-nums">
-              Ежедневно: {STORE_INFO.scheduleShort}
-            </span>
-            <div className="flex items-center gap-gutter-md pt-2">
-              <a
-                href={STORE_INFO.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-label text-label-md text-cheese-amber hover:underline"
+          <nav aria-label={t('Навигация в подвале')} className="grid grid-cols-2 gap-x-6 md:grid-cols-1">
+            {navItems.map((item) => (
+              <button
+                key={item.label}
+                type="button"
+                onClick={() => onNavigate(item.view, item.section)}
+                className={link}
               >
+                {t(item.section === 'delivery' ? 'Доставка и оплата' : item.label)}
+              </button>
+            ))}
+          </nav>
+          <div>
+            <p>{t(site.address)}</p>
+            <p className="mt-1">
+              {t('Ежедневно')}: {site.scheduleShort}
+            </p>
+            <div className="mt-2 flex flex-wrap gap-x-6">
+              <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" className={link}>
                 Instagram
               </a>
-              <a
-                href={STORE_INFO.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-label text-label-md text-fresh-green-soft hover:underline"
-              >
+              <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" className={link}>
                 WhatsApp
               </a>
-              <a
-                href={STORE_INFO.twoGisUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-label text-label-md text-light-on-primary hover:underline"
-              >
-                2ГИС
+              <a href={site.twoGisUrl} target="_blank" rel="noopener noreferrer" className={link}>
+                {t('2ГИС')}
               </a>
             </div>
           </div>
         </div>
-
-        <div className="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm font-body text-body-sm text-light-outline">
-          <span>© 2026 Маркет «Сырный», г. Ош</span>
-          <span>Наличные • Карты • Переводы • QR-оплата</span>
+        <div className="mt-10 flex flex-wrap gap-x-6 border-t border-white/15 pt-4 text-sm">
+          <button type="button" onClick={() => onNavigate('legal', 'company')} className={link}>
+            {t('Реквизиты компании')}
+          </button>
+          <button type="button" onClick={() => onNavigate('legal', 'cookies')} className={link}>
+            {t('Файлы cookie')}
+          </button>
+          <button type="button" onClick={onOpenCookieSettings} className={link}>
+            {t('Настройки cookie')}
+          </button>
+        </div>
+        <div className="mt-3 flex flex-col gap-2 text-sm sm:flex-row sm:justify-between">
+          <span>{t('© 2026 Маркет «Сырный», г. Ош')}</span>
+          <span>{t('Наличные • Карты • Переводы • QR-оплата')}</span>
         </div>
       </div>
     </footer>
-  );
+  )
 }

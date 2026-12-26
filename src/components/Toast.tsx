@@ -1,23 +1,26 @@
-import { CheckCircle2 } from 'lucide-react';
+import { CircleCheck } from 'lucide-react'
 
 interface ToastProps {
-  message: string | null;
+  message: string
+  visible: boolean
+  /** Показать под шапкой, когда низ экрана занят уведомлением о cookie. */
+  onTop: boolean
 }
 
-export function Toast({ message }: ToastProps) {
-  if (!message) return null;
-
+export function Toast({ message, visible, onTop }: ToastProps) {
   return (
     <div
       role="status"
-      aria-live="polite"
-      className="fixed bottom-5 right-5 z-50 px-gutter-md py-3 rounded-lg bg-graphite-ink text-light-on-primary shadow-lg flex items-center gap-gutter-sm max-w-[calc(100vw-2.5rem)]"
+      className={`pointer-events-none fixed inset-x-4 z-50 flex justify-center ${onTop ? 'top-20' : 'bottom-4'}`}
     >
-      <CheckCircle2
-        className="w-5 h-5 text-cheese-amber shrink-0"
-        aria-hidden="true"
-      />
-      <span className="font-label text-label-md truncate">{message}</span>
+      <p
+        className={`flex max-w-full items-center gap-3 rounded-control bg-ink px-5 py-3 text-[15px] font-medium text-white shadow-overlay transition-[opacity,translate,visibility] duration-400 ease-smooth ${
+          visible ? '' : 'invisible translate-y-6 opacity-0'
+        }`}
+      >
+        <CircleCheck className="size-5 shrink-0" aria-hidden />
+        <span className="min-w-0">{message}</span>
+      </p>
     </div>
-  );
+  )
 }
