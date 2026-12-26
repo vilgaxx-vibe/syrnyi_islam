@@ -1,0 +1,6 @@
+{
+  "name": "Сырный",
+  "description": "Оптово-розничный продуктовый маркет «Сырный» в г. Ош: каталог товаров с оптовыми и розничными ценами, корзина с отправкой заказа в WhatsApp, оформление доставки и страница запроса прайса для HoReCa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

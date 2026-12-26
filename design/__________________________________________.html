@@ -1,0 +1,405 @@
+<!DOCTYPE html><html lang="ru"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Корзина и оформление заказа — Сырный (г. Ош)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b2c19243c7bea8a9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cream-milk': '#FFFDF8',
+        'cheese-amber': '#F59E0B',
+        'on-cheese-amber': '#2A1700',
+        'cheese-amber-soft': '#FFEEDE',
+        'cheese-amber-tint': '#FFDDB8',
+        'cheese-amber-deep': '#855300',
+        'fresh-green': '#15803D',
+        'on-fresh-green': '#FFFFFF',
+        'fresh-green-soft': '#E6F6EC',
+        'fresh-green-deep': '#003916',
+        'graphite-ink': '#1F2937',
+        'light-primary': '#15803D',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#855300',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFFDF8',
+        'light-on-surface': '#1F2937',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F5EE',
+        'light-surface-container': '#F2EFE6',
+        'light-surface-container-high': '#EAE6DC',
+        'light-on-surface-variant': '#4B5563',
+        'light-outline': '#9CA3AF',
+        'light-outline-variant': '#E5E0D5',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-container text-light-on-surface font-body antialiased selection:bg-cheese-amber-tint selection:text-on-cheese-amber">
+  <div class="min-h-screen flex items-center justify-center p-gutter-md md:p-gutter-xl">
+
+    <!-- ЦЕНТРИРОВАННОЕ МОДАЛЬНОЕ ОКНО КОРЗИНЫ И ОФОРМЛЕНИЯ ЗАКАЗА -->
+    <section data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="checkout-modal-title" class="w-full max-w-5xl rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xl overflow-hidden flex flex-col">
+      <!-- Шапка модального окна -->
+      <header class="px-gutter-lg py-gutter-md bg-light-surface border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-md bg-cheese-amber text-on-cheese-amber flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-gutter-sm">
+              <h1 id="checkout-modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Корзина и оформление заказа</h1>
+              <span id="modal-items-badge" class="px-2.5 py-0.5 rounded-full bg-fresh-green-soft text-fresh-green-deep font-label text-label-sm tabular-nums" data-design-text-token="label-sm">7 шт</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Маркет «Сырный» • г. Ош, ул. Алайская, 35А</p>
+          </div>
+        </div>
+
+        <a href="../syrnyi-landing/SyrnyiMarket.html" aria-label="Вернуться в каталог" class="w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container flex items-center justify-center transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </a>
+      </header>
+
+      <!-- Основное содержимое модалки: 2 колонки на десктопе -->
+      <div id="checkout-body" class="grid grid-cols-1 lg:grid-cols-12">
+
+        <!-- Левая колонка: Список товаров и расчет выгоды -->
+        <div class="lg:col-span-7 p-gutter-lg flex flex-col justify-between gap-gutter-lg border-b lg:border-b-0 lg:border-r border-light-outline-variant">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Выбранные товары</h2>
+              <button type="button" onclick="clearCart()" class="font-label text-label-md text-light-error hover:underline" data-design-text-token="label-md">Очистить список</button>
+            </div>
+
+            <div id="cart-list" class="flex flex-col gap-gutter-sm">
+              <!-- Позиция 1 -->
+              <article data-id="cheese-1" class="cart-row p-gutter-sm md:p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrACxrmUb8BGmcBvF-RGEvIyxin1LKPKVVpz8DKVDZjU-_hXxmgOZI_PNtQeIr-HG_LEHriZmDh_AOa4EM1wj1FE-gC3znbwzX_lhH2zV1gddb8RbLtIAjUyaFVpydprzZbhQeglogGZhnSlQxxs-9_wY4bgCgw7QMaFoVjMQkJIyp_REjF8bh6kcAd62d7OeZOp2ja7n7f6uY8ZefhnlP0rG7rUEG6nqoP-bHkTvOb8AdzrNJMt_WjrQA" alt="Сыр Моцарелла для пиццы" class="w-16 h-16 rounded-md object-cover shrink-0" data-stitch-original-src="70912758b0f613e0===../../images/cat_cheese_dairy.jpg">
+                <div class="flex-1 min-w-0">
+                  <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Сыр Моцарелла для пиццы (1 кг)</h3>
+                  <div class="flex flex-wrap items-baseline gap-gutter-sm mt-0.5 tabular-nums">
+                    <span class="font-label text-label-md text-fresh-green" data-design-text-token="label-md">490 сом</span>
+                    <span class="font-body text-body-sm text-cheese-amber-deep" data-design-text-token="body-sm">опт: 455 сом</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" onclick="updateQty(&#39;cheese-1&#39;, -1)" aria-label="Уменьшить количество" class="w-8 h-8 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-lg flex items-center justify-center hover:bg-light-surface-container">−</button>
+                  <span class="qty-val font-label text-label-md w-6 text-center tabular-nums" data-design-text-token="label-md">2</span>
+                  <button type="button" onclick="updateQty(&#39;cheese-1&#39;, 1)" aria-label="Увеличить количество" class="w-8 h-8 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-lg flex items-center justify-center hover:bg-light-surface-container">+</button>
+                </div>
+              </article>
+
+              <!-- Позиция 2 -->
+              <article data-id="meat-1" class="cart-row p-gutter-sm md:p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD3Cyjk8BlCoBuK85vzf1wzW-FOSblixL9WmjuB_GKTwahEAeJsymISK7K8ldDhNqcxr0Yn8hQsi_UkwIyeeFygt4yHUqo9NgVOd6WaqJoOLed_tqaZFzl9LyvQ79uWymAfqUCUVTvSN-PC3D_KVSnic5wqzY46eN2Fs6hq_1yjASMr7pYMw43ZtSp24SpxKeJjgMjqQF6-RTidbBUGrf6gWo3McwQTLX8KSyBWwob0JFQNWxE-r3yl" alt="Филе куриное охлажденное" class="w-16 h-16 rounded-md object-cover shrink-0" data-stitch-original-src="ec92814cfbc9ef0d===../../images/cat_meat_poultry.jpg">
+                <div class="flex-1 min-w-0">
+                  <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Филе куриное охлажденное (1 кг)</h3>
+                  <div class="flex flex-wrap items-baseline gap-gutter-sm mt-0.5 tabular-nums">
+                    <span class="font-label text-label-md text-fresh-green" data-design-text-token="label-md">330 сом</span>
+                    <span class="font-body text-body-sm text-cheese-amber-deep" data-design-text-token="body-sm">опт: 305 сом</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" onclick="updateQty(&#39;meat-1&#39;, -1)" aria-label="Уменьшить количество" class="w-8 h-8 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-lg flex items-center justify-center hover:bg-light-surface-container">−</button>
+                  <span class="qty-val font-label text-label-md w-6 text-center tabular-nums" data-design-text-token="label-md">3</span>
+                  <button type="button" onclick="updateQty(&#39;meat-1&#39;, 1)" aria-label="Увеличить количество" class="w-8 h-8 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-lg flex items-center justify-center hover:bg-light-surface-container">+</button>
+                </div>
+              </article>
+
+              <!-- Позиция 3 -->
+              <article data-id="cheese-3" class="cart-row p-gutter-sm md:p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrACxrmUb8BGmcBvF-RGEvIyxin1LKPKVVpz8DKVDZjU-_hXxmgOZI_PNtQeIr-HG_LEHriZmDh_AOa4EM1wj1FE-gC3znbwzX_lhH2zV1gddb8RbLtIAjUyaFVpydprzZbhQeglogGZhnSlQxxs-9_wY4bgCgw7QMaFoVjMQkJIyp_REjF8bh6kcAd62d7OeZOp2ja7n7f6uY8ZefhnlP0rG7rUEG6nqoP-bHkTvOb8AdzrNJMt_WjrQA" alt="Масло сливочное 82.5%" class="w-16 h-16 rounded-md object-cover shrink-0" data-stitch-original-src="70912758b0f613e0===../../images/cat_cheese_dairy.jpg">
+                <div class="flex-1 min-w-0">
+                  <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Масло сливочное 82.5% (500 г)</h3>
+                  <div class="flex flex-wrap items-baseline gap-gutter-sm mt-0.5 tabular-nums">
+                    <span class="font-label text-label-md text-fresh-green" data-design-text-token="label-md">340 сом</span>
+                    <span class="font-body text-body-sm text-cheese-amber-deep" data-design-text-token="body-sm">опт: 315 сом</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" onclick="updateQty(&#39;cheese-3&#39;, -1)" aria-label="Уменьшить количество" class="w-8 h-8 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-lg flex items-center justify-center hover:bg-light-surface-container">−</button>
+                  <span class="qty-val font-label text-label-md w-6 text-center tabular-nums" data-design-text-token="label-md">2</span>
+                  <button type="button" onclick="updateQty(&#39;cheese-3&#39;, 1)" aria-label="Увеличить количество" class="w-8 h-8 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-lg flex items-center justify-center hover:bg-light-surface-container">+</button>
+                </div>
+              </article>
+            </div>
+
+            <div id="empty-cart-msg" hidden class="p-gutter-xl rounded-lg bg-light-surface-container-low border border-light-outline-variant text-center flex flex-col items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-on-surface-variant text-headline-md" aria-hidden="true">shopping_cart</span>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Список заказа пуст. Вернитесь в каталог, чтобы выбрать продукты.</p>
+              <a href="../syrnyi-landing/SyrnyiMarket.html#catalog" class="px-gutter-md py-2 rounded-md bg-fresh-green text-on-fresh-green font-label text-label-md">Перейти в каталог</a>
+            </div>
+          </div>
+
+          <!-- Итоговый блок -->
+          <div class="p-gutter-md rounded-lg bg-cheese-amber-soft border border-cheese-amber-tint flex flex-col gap-gutter-xs tabular-nums">
+            <div class="flex items-baseline justify-between">
+              <span class="font-body text-body-md text-on-cheese-amber" data-design-text-token="body-md">Сумма по рознице:</span>
+              <span id="summary-retail" class="font-headline text-headline-md text-on-cheese-amber" data-design-text-token="headline-md">2 650 сом</span>
+            </div>
+            <div class="flex items-baseline justify-between">
+              <span class="font-body text-body-sm text-cheese-amber-deep" data-design-text-token="body-sm">По оптовому прайсу (от коробки / HoReCa):</span>
+              <span id="summary-wholesale" class="font-label text-label-lg text-fresh-green-deep" data-design-text-token="label-lg">2 455 сом</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Способ получения, оплата и контакты -->
+        <form id="checkout-form" onsubmit="submitCheckout(event)" class="lg:col-span-5 p-gutter-lg bg-light-surface flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Детали получения</h2>
+
+            <!-- Доставка / Самовывоз -->
+            <div class="grid grid-cols-2 gap-gutter-sm" role="radiogroup" aria-label="Способ получения">
+              <button type="button" onclick="selectDelivery(this, &#39;delivery&#39;)" class="deliv-btn px-3 py-2.5 rounded-md bg-fresh-green text-on-fresh-green font-label text-label-md flex items-center justify-center gap-gutter-xs transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+                <span data-design-text-token="label-md">Доставка по Ошу</span>
+              </button>
+              <button type="button" onclick="selectDelivery(this, &#39;pickup&#39;)" class="deliv-btn px-3 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md flex items-center justify-center gap-gutter-xs transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+                <span data-design-text-token="label-md">Самовывоз</span>
+              </button>
+            </div>
+            <input type="hidden" id="delivery-method" value="Доставка по г. Ош">
+
+            <!-- Поля контактов -->
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Ваше имя *</span>
+              <input type="text" required id="cust-name" placeholder="Например, Айгуль" class="w-full px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-fresh-green focus:ring-2 focus:ring-fresh-green/20 focus:outline-none">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Телефон / WhatsApp *</span>
+              <input type="tel" required id="cust-phone" inputmode="tel" placeholder="+996 (___) __-__-__" class="w-full px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-fresh-green focus:ring-2 focus:ring-fresh-green/20 focus:outline-none">
+            </label>
+
+            <label id="address-field" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Адрес доставки в г. Ош *</span>
+              <input type="text" required id="cust-address" placeholder="Улица, дом, ориентир" class="w-full px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-fresh-green focus:ring-2 focus:ring-fresh-green/20 focus:outline-none">
+            </label>
+
+            <div id="pickup-hint" hidden class="p-3 rounded-md bg-fresh-green-soft text-fresh-green-deep font-body text-body-sm" data-design-text-token="body-sm">
+              Забирайте по адресу: г. Ош, ул. Алайская, 35А (бесплатная парковка на 80 мест, 08:00–18:30).
+            </div>
+
+            <!-- Способ оплаты -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Способ оплаты</span>
+              <select id="payment-method" class="w-full px-gutter-md py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-fresh-green focus:ring-2 focus:ring-fresh-green/20 focus:outline-none">
+                <option value="QR-оплата (ELQR / MBank)">QR-оплата (ELQR / MBank)</option>
+                <option value="Наличные при получении">Наличные при получении</option>
+                <option value="Банковская карта">Банковская карта</option>
+                <option value="Перевод по реквизитам">Перевод по реквизитам</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm pt-2">
+            <button type="button" onclick="sendOrderWhatsApp()" data-component-id="button-primary-green" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-md bg-fresh-green text-on-fresh-green font-label text-label-lg shadow-sm hover:bg-fresh-green-deep transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+              <span data-design-text-token="label-lg">Отправить заказ в WhatsApp</span>
+            </button>
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-cheese-amber text-on-cheese-amber font-label text-label-lg hover:bg-cheese-amber-tint transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Оформить заказ</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Экран подтверждения заказа -->
+      <div id="checkout-success" hidden class="p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+        <div class="w-16 h-16 rounded-full bg-fresh-green-soft text-fresh-green flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">check_circle</span>
+        </div>
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Заказ успешно оформлен!</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant max-w-md" data-design-text-token="body-md">
+          Мы уже передали ваш список на сборку. Менеджер свяжется с вами в WhatsApp для подтверждения времени доставки или самовывоза.
+        </p>
+        <a href="../syrnyi-landing/SyrnyiMarket.html" class="px-gutter-lg py-3 rounded-md bg-fresh-green text-on-fresh-green font-label text-label-lg">
+          <span data-design-text-token="label-lg">Вернуться в маркет «Сырный»</span>
+        </a>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const state = {
+      'cheese-1': { name: 'Сыр Моцарелла для пиццы (1 кг)', retail: 490, wholesale: 455, qty: 2 },
+      'meat-1': { name: 'Филе куриное охлажденное (1 кг)', retail: 330, wholesale: 305, qty: 3 },
+      'cheese-3': { name: 'Масло сливочное 82.5% (500 г)', retail: 340, wholesale: 315, qty: 2 }
+    };
+
+    function updateQty(id, delta) {
+      if (!state[id]) return;
+      state[id].qty += delta;
+      const row = document.querySelector(`.cart-row[data-id="${id}"]`);
+      if (state[id].qty <= 0) {
+        delete state[id];
+        if (row) row.setAttribute('hidden', '');
+      } else if (row) {
+        row.querySelector('.qty-val').textContent = String(state[id].qty);
+      }
+      recalculate();
+    }
+
+    function clearCart() {
+      Object.keys(state).forEach((k) => delete state[k]);
+      document.querySelectorAll('.cart-row').forEach((r) => r.setAttribute('hidden', ''));
+      recalculate();
+    }
+
+    function recalculate() {
+      let totalQty = 0;
+      let totalRetail = 0;
+      let totalWholesale = 0;
+      Object.values(state).forEach((item) => {
+        totalQty += item.qty;
+        totalRetail += item.retail * item.qty;
+        totalWholesale += item.wholesale * item.qty;
+      });
+      document.getElementById('modal-items-badge').textContent = totalQty + ' шт';
+      document.getElementById('summary-retail').textContent = totalRetail.toLocaleString('ru-RU') + ' сом';
+      document.getElementById('summary-wholesale').textContent = totalWholesale.toLocaleString('ru-RU') + ' сом';
+      if (totalQty === 0) {
+        document.getElementById('empty-cart-msg').removeAttribute('hidden');
+      } else {
+        document.getElementById('empty-cart-msg').setAttribute('hidden', '');
+      }
+    }
+
+    function selectDelivery(btn, mode) {
+      document.querySelectorAll('.deliv-btn').forEach((el) => {
+        const active = el === btn;
+        if (active) {
+          el.className = 'deliv-btn px-3 py-2.5 rounded-md bg-fresh-green text-on-fresh-green font-label text-label-md flex items-center justify-center gap-gutter-xs transition-colors duration-state-change';
+        } else {
+          el.className = 'deliv-btn px-3 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md flex items-center justify-center gap-gutter-xs transition-colors duration-state-change';
+        }
+      });
+      const addrField = document.getElementById('address-field');
+      const addrInput = document.getElementById('cust-address');
+      const pickupHint = document.getElementById('pickup-hint');
+      if (mode === 'pickup') {
+        document.getElementById('delivery-method').value = 'Самовывоз (ул. Алайская, 35А)';
+        addrField.setAttribute('hidden', '');
+        addrInput.removeAttribute('required');
+        pickupHint.removeAttribute('hidden');
+      } else {
+        document.getElementById('delivery-method').value = 'Доставка по г. Ош';
+        addrField.removeAttribute('hidden');
+        addrInput.setAttribute('required', '');
+        pickupHint.setAttribute('hidden', '');
+      }
+    }
+
+    function submitCheckout(e) {
+      e.preventDefault();
+      document.getElementById('checkout-body').setAttribute('hidden', '');
+      document.getElementById('checkout-success').removeAttribute('hidden');
+    }
+
+    function sendOrderWhatsApp() {
+      const items = Object.values(state);
+      if (items.length === 0) return;
+      const lines = ['Здравствуйте! Заказ из маркета «Сырный»:'];
+      let sum = 0;
+      items.forEach((item, idx) => {
+        sum += item.retail * item.qty;
+        lines.push(`${idx + 1}. ${item.name} × ${item.qty} шт — ${item.retail * item.qty} сом`);
+      });
+      lines.push(`Итого: ${sum} сом`);
+      lines.push(`Получение: ${document.getElementById('delivery-method').value}`);
+      lines.push(`Оплата: ${document.getElementById('payment-method').value}`);
+      const name = document.getElementById('cust-name').value;
+      const phone = document.getElementById('cust-phone').value;
+      const addr = document.getElementById('cust-address').value;
+      if (name) lines.push(`Имя: ${name}`);
+      if (phone) lines.push(`Тел: ${phone}`);
+      if (addr) lines.push(`Адрес: ${addr}`);
+      window.open('https://wa.me/996555000000?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener,noreferrer');
+    }
+  </script>
+
+
+</body></html>
