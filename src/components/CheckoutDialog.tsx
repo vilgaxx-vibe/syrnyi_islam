@@ -4,6 +4,7 @@ import { useI18n } from '../i18n'
 import { paymentMethods } from '../data/options'
 import { site } from '../data/site'
 import { openWhatsApp, orderLink, type CartItem } from '../lib/whatsapp'
+import { PaymentHint } from './PaymentDetails'
 import { OrderTotal } from './OrderTotal'
 import { Dialog } from './ui/Dialog'
 import { Field, PhoneField, TextField } from './ui/Field'
@@ -180,6 +181,7 @@ export function CheckoutDialog({ items, onChangeQty, onClear, onClose, onGoToCat
               ))}
             </select>
           </Field>
+          <PaymentHint method={payment} />
           <button type="submit" className={`${button.primary} mt-1 w-full shrink-0`}>
             <MessageCircle className="size-5" aria-hidden />
             {t('Отправить заказ в WhatsApp')}

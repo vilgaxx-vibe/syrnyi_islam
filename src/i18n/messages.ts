@@ -482,6 +482,31 @@ export const messages: Record<string, [ky: string, en: string]> = {
     'Open cookie settings here or at the bottom of any page. You can also delete the data in your browser settings.',
   ],
 
+  // Оплата
+  'Оплата по QR и переводом': ['QR жана которуу менен төлөө', 'QR and transfer payment'],
+  'QR-код пришлёт менеджер в WhatsApp, когда подтвердит заказ.': [
+    'Менеджер буйрутманы ырастагандан кийин QR-кодду WhatsApp аркылуу жөнөтөт.',
+    'The manager will send the QR code on WhatsApp after confirming your order.',
+  ],
+  'Реквизиты пришлёт менеджер в WhatsApp, когда подтвердит заказ.': [
+    'Менеджер буйрутманы ырастагандан кийин реквизиттерди WhatsApp аркылуу жөнөтөт.',
+    'The manager will send the payment details on WhatsApp after confirming your order.',
+  ],
+  'QR-код для оплаты': ['Төлөм үчүн QR-код', 'Payment QR code'],
+  'Отсканируйте код или сохраните его и откройте в приложении банка.': [
+    'Кодду сканерлеңиз же сактап, банктын колдонмосунан ачыңыз.',
+    'Scan the code, or save it and open it in your banking app.',
+  ],
+  'Сохранить QR-код': ['QR-кодду сактоо', 'Save QR code'],
+  Получатель: ['Алуучу', 'Recipient'],
+  'Перевод по номеру (MBank)': ['Номер боюнча которуу (MBank)', 'Transfer by phone number (MBank)'],
+  Скопировано: ['Көчүрүлдү', 'Copied'],
+  'Скопировать: {name}': ['Көчүрүү: {name}', 'Copy: {name}'],
+  'Платите после того, как менеджер подтвердит заказ: сумма может измениться после взвешивания.': [
+    'Менеджер буйрутманы ырастагандан кийин төлөңүз: таразага тарткандан кийин сумма өзгөрүшү мүмкүн.',
+    'Pay after the manager confirms your order: the total may change after weighing.',
+  ],
+
   // Вкладка браузера
   'Сырный — Оптово-розничный продуктовый маркет в г. Ош': [
     'Сырный — Ош шаарындагы дүң жана чекене азык-түлүк маркети',

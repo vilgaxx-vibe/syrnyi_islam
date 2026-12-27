@@ -3,6 +3,7 @@ import { company } from '../data/company'
 import { site } from '../data/site'
 import { useI18n } from '../i18n'
 import type { Navigate } from './navigation'
+import { QrPayment, TransferPayment } from './PaymentDetails'
 import { arrow, button, card } from './ui/styles'
 
 const requisites: { label: string; value: string; optional?: boolean }[] = [
@@ -11,9 +12,6 @@ const requisites: { label: string; value: string; optional?: boolean }[] = [
   { label: 'ОКПО', value: company.okpo },
   { label: 'Юридический адрес', value: company.legalAddress },
   { label: 'Руководитель', value: company.director, optional: true },
-  { label: 'Банк', value: company.bank, optional: true },
-  { label: 'Расчётный счёт', value: company.account, optional: true },
-  { label: 'БИК', value: company.bik, optional: true },
   { label: 'Эл. почта', value: company.email },
 ]
 
@@ -75,6 +73,14 @@ export function LegalPage({ onNavigate, onOpenCookieSettings }: LegalPageProps) 
                 <dd className="font-medium">{site.phoneDisplay}</dd>
               </div>
             </dl>
+          </section>
+
+          <section id="payment" className={`${card} mt-6 scroll-mt-4 p-5 leading-relaxed sm:p-8`}>
+            <h2 className="title-3 md:text-2xl">{t('Оплата по QR и переводом')}</h2>
+            <div className="mt-5 space-y-5">
+              <QrPayment />
+              <TransferPayment />
+            </div>
           </section>
 
           <section id="cookies" className={`${card} mt-6 scroll-mt-4 p-5 leading-relaxed sm:p-8`}>
