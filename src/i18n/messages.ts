@@ -378,6 +378,8 @@ export const messages: Record<string, [ky: string, en: string]> = {
   ],
   'Сохранить выбор': ['Тандоону сактоо', 'Save choice'],
   'Подробнее о cookie': ['Cookie жөнүндө кененирээк', 'More about cookies'],
+  Разделы: ['Бөлүмдөр', 'Sections'],
+  Реквизиты: ['Реквизиттер', 'Company details'],
   Документы: ['Документтер', 'Legal information'],
   'Реквизиты компании': ['Компаниянын реквизиттери', 'Company details'],
   Название: ['Аталышы', 'Company name'],
