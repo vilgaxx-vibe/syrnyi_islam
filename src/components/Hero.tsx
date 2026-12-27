@@ -5,7 +5,7 @@ import { site } from '../data/site'
 import { SafeImage } from './ui/SafeImage'
 import { button } from './ui/styles'
 
-export function Hero() {
+export function Hero({ onOpenPriceList }: { onOpenPriceList: () => void }) {
   const { t } = useI18n()
   return (
     <section className="py-8 md:py-16">
@@ -18,14 +18,14 @@ export function Hero() {
           <h1 className="title-1 mt-4">{t('Свежие продукты по оптовым ценам в Оше — в розницу и для бизнеса')}</h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted md:text-lg">
             {t(
-              'Сыры, мясная гастрономия, бакалея, овощи и товары для дома, кафе и ресторанов. Покупайте от 1 единицы по оптовому прайсу с быстрой доставкой по городу Ош или забирайте самовывозом.',
+              'Молочные и мясные продукты, бакалея, заморозка, овощи и фрукты для дома, кафе и ресторанов. Покупайте от 1 единицы по оптовому прайсу с быстрой доставкой по городу Ош или забирайте самовывозом.',
             )}
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <a href="#catalog" className={`${button.primary} sm:px-8`}>
               {t('Смотреть каталог')}
             </a>
-            <a href="#price-list" className={button.secondary}>
+            <a href="#price-list" onClick={onOpenPriceList} className={button.secondary}>
               {t('Прайс для кафе и опта')}
             </a>
           </div>

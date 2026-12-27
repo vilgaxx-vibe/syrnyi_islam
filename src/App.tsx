@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { CallbackDialog } from './components/CallbackDialog'
 import { CartDrawer } from './components/CartDrawer'
+import type { CatalogActions } from './components/Catalog'
 import { CheckoutDialog } from './components/CheckoutDialog'
 import { CookieBanner } from './components/CookieBanner'
 import { CookieSettings } from './components/CookieSettings'
@@ -9,15 +10,18 @@ import { Header } from './components/Header'
 import { HomePage } from './components/HomePage'
 import { HorecaPage } from './components/HorecaPage'
 import { LegalPage } from './components/LegalPage'
+import { OrderBar } from './components/OrderBar'
+import { ProductDialog } from './components/ProductDialog'
 import { Toast } from './components/Toast'
 import type { Product } from './data/products'
 import { useI18n } from './i18n'
 import { ClosingContext, exitDelay } from './lib/motion'
+import { orderTotal } from './lib/whatsapp'
 import { readConsent, saveConsent, type Consent } from './lib/storage'
 import { useCart } from './lib/useCart'
 import { useView } from './lib/useView'
 
-type Overlay = 'cart' | 'checkout' | 'callback' | 'cookies' | null
+type Overlay = 'cart' | 'checkout' | 'callback' | 'cookies' | 'product' | null
 
 export default function App() {
   const { t } = useI18n()
@@ -28,6 +32,7 @@ export default function App() {
   const [toast, setToast] = useState({ message: '', visible: false })
   const toastTimer = useRef<number | undefined>(undefined)
   const [consent, setConsent] = useState(readConsent)
+  const [product, setProduct] = useState<Product | null>(null)
   const cart = useCart()
 
   useEffect(
@@ -66,8 +71,21 @@ export default function App() {
     setConsent(choice)
   }
 
+  const catalog: CatalogActions = {
+    quantities: cart.quantities,
+    onAdd: addToCart,
+    onChangeQty: cart.changeQty,
+    onOpenProduct: (next) => {
+      setProduct(next)
+      open('product')
+    },
+  }
+
+  // Уведомление о cookie и полоса заказа занимают одно место: сначала выбор cookie.
+  const showOrderBar = view !== 'legal' && cart.count > 0 && consent !== null
+
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className={`flex min-h-dvh flex-col ${showOrderBar ? 'bg-ink pb-20 lg:pb-0' : ''}`}>
       <Header
         view={view}
         cartCount={cart.count}
@@ -76,17 +94,11 @@ export default function App() {
         onOpenCart={() => open('cart')}
       />
       {view === 'horeca' ? (
-        <HorecaPage onNavigate={navigate} />
+        <HorecaPage {...catalog} items={cart.items} onNavigate={navigate} onCheckout={() => open('checkout')} />
       ) : view === 'legal' ? (
         <LegalPage onNavigate={navigate} onOpenCookieSettings={() => open('cookies')} />
       ) : (
-        <HomePage
-          quantities={cart.quantities}
-          onAdd={addToCart}
-          onChangeQty={cart.changeQty}
-          onNavigate={navigate}
-          onOpenCheckout={() => open('checkout')}
-        />
+        <HomePage {...catalog} onNavigate={navigate} />
       )}
       <Footer onNavigate={navigate} onOpenCookieSettings={() => open('cookies')} />
       <CookieBanner
@@ -95,7 +107,24 @@ export default function App() {
         onOpenSettings={() => open('cookies')}
       />
 
+      <OrderBar
+        visible={showOrderBar}
+        count={cart.count}
+        total={orderTotal(cart.items)}
+        onOpen={() => open('checkout')}
+      />
+
       <ClosingContext value={closing}>
+        {overlay === 'product' && product && (
+          <ProductDialog
+            product={product}
+            qty={cart.quantities[product.id] ?? 0}
+            onAdd={() => cart.changeQty(product.id, 1)}
+            onChangeQty={(delta) => cart.changeQty(product.id, delta)}
+            onClose={close}
+            onCheckout={() => open('checkout')}
+          />
+        )}
         {overlay === 'cart' && (
           <CartDrawer
             items={cart.items}
@@ -132,7 +161,7 @@ export default function App() {
         )}
         {overlay === 'callback' && <CallbackDialog onClose={close} />}
       </ClosingContext>
-      <Toast {...toast} onTop={!consent} />
+      <Toast {...toast} />
     </div>
   )
 }

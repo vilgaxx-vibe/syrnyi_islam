@@ -44,10 +44,10 @@ export const messages: Record<string, [ky: string, en: string]> = {
     'Ошто жаңы азыктар дүң баада — үйгө жана бизнеске',
     'Fresh food at wholesale prices in Osh — for home and business',
   ],
-  'Сыры, мясная гастрономия, бакалея, овощи и товары для дома, кафе и ресторанов. Покупайте от 1 единицы по оптовому прайсу с быстрой доставкой по городу Ош или забирайте самовывозом.':
+  'Молочные и мясные продукты, бакалея, заморозка, овощи и фрукты для дома, кафе и ресторанов. Покупайте от 1 единицы по оптовому прайсу с быстрой доставкой по городу Ош или забирайте самовывозом.':
     [
-      'Сырлар, эт азыктары, бакалея, жашылча-жемиш, үйгө, кафеге жана ресторанга керектүү товарлар. 1 даанадан баштап дүң баада алыңыз: Ош шаары боюнча тез жеткиребиз же өзүңүз алып кетиңиз.',
-      'Cheese, deli meats, groceries, vegetables and supplies for homes, cafés and restaurants. Buy from a single item at wholesale prices with fast delivery in Osh, or pick up your order yourself.',
+      'Үй, кафе жана ресторан үчүн сүт жана эт азыктары, бакалея, тоңдурулган азыктар, жашылча-жемиш. 1 даанадан баштап дүң баада алыңыз: Ош шаары боюнча тез жеткиребиз же өзүңүз алып кетиңиз.',
+      'Dairy and meat products, groceries, frozen foods, fruit and vegetables for homes, cafés and restaurants. Buy from a single item at wholesale prices with fast delivery in Osh, or pick up your order yourself.',
     ],
   'Смотреть каталог': ['Каталогду көрүү', 'View catalog'],
   'Прайс для кафе и опта': ['Дүң баалардын тизмеси', 'Wholesale price list'],
@@ -79,39 +79,45 @@ export const messages: Record<string, [ky: string, en: string]> = {
   ],
 
   // Каталог
-  'Каталог товаров': ['Товарлар каталогу', 'Product catalog'],
-  'Оптовые цены от 1 единицы. Выберите категорию, добавьте нужные позиции в корзину и отправьте готовый список в WhatsApp в один клик.':
-    [
-      '1 даанадан баштап дүң баа. Категорияны тандап, керектүү товарларды себетке кошуп, даяр тизмени WhatsApp аркылуу бир басуу менен жөнөтүңүз.',
-      'Wholesale prices from 1 item. Choose a category, add what you need to the cart and send the list via WhatsApp in one tap.',
-    ],
-  'Открыть список заказа': ['Буйрутма тизмесин ачуу', 'Open order list'],
   'Категории каталога': ['Каталогдун категориялары', 'Catalog categories'],
-  'Сыры и молочная продукция': ['Сыр жана сүт азыктары', 'Cheese & dairy'],
-  'Мясо, птица и колбасы': ['Эт, тоок жана колбаса', 'Meat, poultry & sausages'],
   'Бакалея и крупы': ['Бакалея жана дан азыктары', 'Groceries & grains'],
   'Замороженные полуфабрикаты': ['Тоңдурулган азыктар', 'Frozen foods'],
   'Овощи и фрукты': ['Жашылча жана мөмө-жемиш', 'Vegetables & fruit'],
-  Хозтовары: ['Чарба товарлары', 'Household goods'],
   'розница:': ['чекене:', 'retail:'],
   'В корзину': ['Себетке', 'Add to cart'],
   'В корзину: {name}': ['Себетке: {name}', 'Add to cart: {name}'],
   'Добавлено: {name}': ['Кошулду: {name}', 'Added: {name}'],
-  'Добавить ещё: {name}, в корзине {n}': ['Дагы кошуу: {name}, себетте {n}', 'Add one more: {name}, {n} in cart'],
-  'Заказать {name} в WhatsApp': ['WhatsApp аркылуу буйрутма: {name}', 'Order {name} via WhatsApp'],
   'Заказать в WhatsApp': ['WhatsApp аркылуу буйрутма берүү', 'Order via WhatsApp'],
   'Уменьшить количество: {name}': ['Санын азайтуу: {name}', 'Decrease quantity: {name}'],
   'Увеличить количество: {name}': ['Санын көбөйтүү: {name}', 'Increase quantity: {name}'],
+  'Каталог и цены': ['Каталог жана баалар', 'Catalog and prices'],
+  'Оптовые цены от 1 единицы. Соберите заказ и отправьте его в WhatsApp.': [
+    '1 даанадан баштап дүң баа. Буйрутманы чогултуп, WhatsApp аркылуу жөнөтүңүз.',
+    'Wholesale prices from 1 item. Put your order together and send it on WhatsApp.',
+  ],
+  Все: ['Баары', 'All'],
+  Карточки: ['Карточкалар', 'Cards'],
+  Список: ['Тизме', 'List'],
+  'Молочные продукты': ['Сүт азыктары', 'Dairy products'],
+  'Мясные продукты': ['Эт азыктары', 'Meat products'],
+  'Вид каталога': ['Каталогдун көрүнүшү', 'Catalog view'],
+  'Показать все товары ({n})': ['Бардык товарларды көрсөтүү ({n})', 'Show all products ({n})'],
+  '«{query}» нет в каталоге': ['«{query}» каталогдо жок', '“{query}” is not in the catalog'],
+  'Открыть прайс-лист': ['Баа тизмесин ачуу', 'Open the price list'],
+  'Товаров: {n}': ['Товарлар: {n}', 'Items: {n}'],
+  Оформить: ['Улантуу', 'Checkout'],
+  Бакалея: ['Бакалея', 'Groceries'],
+  Заморозка: ['Тоңдурулган', 'Frozen'],
 
   // Для кафе и бизнеса
   'Надежные поставки для кафе, ресторанов и магазинов в Оше': [
     'Оштогу кафе, ресторан жана дүкөндөр үчүн ишенимдүү жеткирүү',
     'Reliable supplies for cafés, restaurants and shops in Osh',
   ],
-  'Закрываем ежедневные потребности вашей кухни и торговой точки: стабильное качество сыров, соусов, мяса и расходников по фиксированному оптовому прайсу.':
+  'Закрываем ежедневные потребности вашей кухни и торговой точки: сыры, мясо, бакалея, овощи и заморозка по фиксированному оптовому прайсу.':
     [
-      'Ашканаңыздын жана соода түйүнүңүздүн күнүмдүк муктаждыктарын камсыздайбыз: сапаты туруктуу сырлар, соустар, эт жана керектүү материалдар белгиленген дүң баада.',
-      'We cover the daily needs of your kitchen or shop: consistently good cheese, sauces, meat and supplies at fixed wholesale prices.',
+      'Ашканаңыздын жана соода түйүнүңүздүн күнүмдүк муктаждыктарын камсыздайбыз: сырлар, эт, бакалея, жашылча жана тоңдурулган азыктар белгиленген дүң баада.',
+      'We cover the daily needs of your kitchen or shop: cheese, meat, groceries, vegetables and frozen foods at fixed wholesale prices.',
     ],
   'Счета, накладные и полный пакет документов': [
     'Эсептер, жүк кагаздары жана толук документтер',
@@ -120,28 +126,19 @@ export const messages: Record<string, [ky: string, en: string]> = {
   'Доставка по Ошу в день заказа': ['Ошко буйрутма күнү жеткирүү', 'Same-day delivery in Osh'],
   'Пробные образцы сыра для вашей кухни': ['Ашканаңыз үчүн сырдын үлгүлөрү', 'Cheese samples for your kitchen'],
   'Персональный менеджер в WhatsApp': ['WhatsApp’та жеке менеджер', 'Personal manager on WhatsApp'],
-  'Заполнить анкету для бизнеса': ['Бизнес үчүн анкета толтуруу', 'Fill in the business form'],
   'Повар готовит пиццу с сыром из маркета Сырный': [
     'Ашпозчу «Сырный» маркетинин сыры менен пицца жасап жатат',
     'A chef making pizza with cheese from Syrnyi Market',
   ],
 
   // Прайс-лист
-  'Оптовый прайс-лист': ['Дүң баалардын тизмеси', 'Wholesale price list'],
-  'Цены уже здесь. Нажмите «+», чтобы добавить товар в заказ.': [
-    'Баалар ушул жерде. Товарды буйрутмага кошуу үчүн «+» басыңыз.',
-    'All prices are here. Tap “+” to add an item to your order.',
-  ],
-  'Найти товар в прайсе': ['Баа тизмесинен товар издөө', 'Search the price list'],
   'Найти товар': ['Товар издөө', 'Search products'],
-  '«{query}» нет в прайсе': ['«{query}» тизмеде жок', '“{query}” is not on the list'],
   'Не нашли нужный товар?': ['Керектүү товарды тапкан жоксузбу?', 'Can’t find what you need?'],
   'Напишите продавцу: он подскажет цену и наличие.': [
     'Сатуучуга жазыңыз: баасын жана бар-жогун айтып берет.',
     'Message the seller to check the price and availability.',
   ],
   'Написать продавцу': ['Сатуучуга жазуу', 'Message the seller'],
-  опт: ['дүң', 'wholesale'],
   розница: ['чекене', 'retail'],
 
   // Доставка
@@ -245,7 +242,6 @@ export const messages: Record<string, [ky: string, en: string]> = {
   'Ваше имя *': ['Атыңыз *', 'Your name *'],
   'Например, Айгуль': ['Мисалы, Айгүл', 'e.g. Aigul'],
   'Например, Азамат': ['Мисалы, Азамат', 'e.g. Azamat'],
-  'Например, Бектур': ['Мисалы, Бектур', 'e.g. Bektur'],
   'Телефон или WhatsApp': ['Телефон же WhatsApp', 'Phone or WhatsApp'],
   'Телефон / WhatsApp *': ['Телефон / WhatsApp *', 'Phone / WhatsApp *'],
   'Отправить в WhatsApp': ['WhatsApp аркылуу жөнөтүү', 'Send via WhatsApp'],
@@ -257,10 +253,6 @@ export const messages: Record<string, [ky: string, en: string]> = {
   'Менеджер перезвонит по указанному номеру.': [
     'Менеджер көрсөтүлгөн номерге кайра чалат.',
     'The manager will call you back on the number you gave.',
-  ],
-  'Менеджер ответит там же и пришлёт прайс.': [
-    'Менеджер ошол жерден жооп берип, баа тизмесин жөнөтөт.',
-    'The manager will reply there and send the price list.',
   ],
   'Остался один шаг: нажмите «Отправить» в WhatsApp.': [
     'Бир гана кадам калды: WhatsApp’та «Жөнөтүү» баскычын басыңыз.',
@@ -275,60 +267,26 @@ export const messages: Record<string, [ky: string, en: string]> = {
 
   // Анкета для бизнеса
   'На главную': ['Башкы бетке', 'Home'],
-  'Отдел для кафе и бизнеса в г. Ош': ['Ош ш. кафе жана бизнес үчүн бөлүм', 'Café & business department in Osh'],
-  'Запрос оптового прайс-листа для бизнеса': [
-    'Бизнес үчүн дүң баа тизмесин суроо',
-    'Request a wholesale price list for your business',
+  'Подобрать прайс для бизнеса': ['Бизнес үчүн баа тизмесин тандоо', 'Build a price list for your business'],
+  'Прайс для вашего бизнеса': ['Бизнесиңиз үчүн баа тизмеси', 'Price list for your business'],
+  'Отметьте, что вам нужно, и сразу увидите оптовые цены. Товары можно тут же добавить в заказ.': [
+    'Керектүүсүн белгилеңиз, дүң баалар дароо чыгат. Товарларды ушул эле жерден буйрутмага кошсоңуз болот.',
+    'Tick what you need and see wholesale prices right away. You can add products to your order here.',
   ],
-  'Заполните короткую анкету — мы подберем персональные оптовые цены под ваше заведение и отправим актуальный прайс-лист в WhatsApp за 10 минут.':
-    [
-      'Кыска анкетаны толтуруңуз — ишканаңызга ылайык жеке дүң бааларды тандап, жаңы баа тизмесин 10 мүнөттө WhatsApp аркылуу жөнөтөбүз.',
-      'Fill in a short form — we’ll prepare personal wholesale prices for your business and send the current price list on WhatsApp within 10 minutes.',
-    ],
-  'Поставки продуктов для кафе и ресторанов в Оше': [
-    'Оштогу кафе жана ресторандарга азык-түлүк жеткирүү',
-    'Food supplies for cafés and restaurants in Osh',
+  '2. Что вам нужно': ['2. Сизге эмне керек', '2. What you need'],
+  'Ваш прайс-лист': ['Сиздин баа тизмеңиз', 'Your price list'],
+  'Отметьте хотя бы одну категорию, и здесь появятся цены.': [
+    'Жок дегенде бир категорияны белгилеңиз, баалар ушул жерге чыгат.',
+    'Tick at least one category and prices will appear here.',
   ],
-  'Что вы получите в прайсе:': ['Баа тизмесинде эмне бар:', 'What the price list includes:'],
-  'Оптовые цены от 1 упаковки и спеццены на объем': [
-    '1 таңгактан дүң баа жана көп алганга атайын баа',
-    'Wholesale prices from 1 pack and special prices for volume',
-  ],
-  'Наличие сыров для пиццы, бургеров, роллов и выпечки': [
-    'Пицца, бургер, ролл жана нан азыктары үчүн сырлар',
-    'Available cheeses for pizza, burgers, rolls and baking',
-  ],
-  'Условия доставки по Ошу и оплаты по QR / безналу': [
-    'Ошко жеткирүү жана QR / накталай эмес төлөм шарттары',
-    'Terms for delivery in Osh and QR / cashless payment',
-  ],
-  'Срочный запрос?': ['Шашылышпы?', 'Urgent request?'],
-  'Напишите напрямую менеджеру:': ['Менеджерге түз жазыңыз:', 'Message the manager directly:'],
-  'Отправить еще одну': ['Дагы бирин жөнөтүү', 'Send another'],
+  'Нет нужного товара?': ['Керектүү товар жокпу?', 'Something missing?'],
+  'Чего не хватает': ['Эмне жетишпейт', 'What is missing'],
+  'Например: сливки 33%, 10 литров': ['Мисалы: каймак 33%, 10 литр', 'e.g. 33% cream, 10 litres'],
   '1. Формат вашего бизнеса': ['1. Бизнесиңиздин түрү', '1. Your type of business'],
   'Кафе / Ресторан': ['Кафе / Ресторан', 'Café / Restaurant'],
   'Пиццерия / Фастфуд': ['Пиццерия / Фастфуд', 'Pizzeria / Fast food'],
   'Пекарня / Кондитерская': ['Наабайкана / Кондитердик', 'Bakery / Pastry shop'],
   'Магазин / Розница': ['Дүкөн / Чекене соода', 'Shop / Retail'],
-  '2. Какие категории товаров интересуют?': [
-    '2. Кайсы товарлар кызыктырат?',
-    '2. Which product categories interest you?',
-  ],
-  'Бакалея, крупы и масло': ['Бакалея, дан азыктары жана май', 'Groceries, grains & oil'],
-  'Хозтовары и расходники': ['Чарба товарлары жана материалдар', 'Household goods & supplies'],
-  '3. Контактные данные': ['3. Байланыш маалыматы', '3. Contact details'],
-  'Название заведения *': ['Ишкананын аталышы *', 'Business name *'],
-  'Кафе «Алай», Пиццерия...': ['«Алай» кафеси, пиццерия...', 'Alai Café, Pizzeria...'],
-  'Частота закупок': ['Канча жолу аласыз', 'How often you buy'],
-  '2–3 раза в неделю': ['Жумасына 2–3 жолу', '2–3 times a week'],
-  '1 раз в неделю': ['Жумасына 1 жолу', 'Once a week'],
-  'Разовая крупная закупка': ['Бир жолку чоң буйрутма', 'One large order'],
-  'Комментарий или нужные позиции': ['Комментарий же керектүү товарлар', 'Comment or items you need'],
-  'Например: интересует моцарелла для пиццы, масло фритюрное и куриное филе': [
-    'Мисалы: пицца үчүн моцарелла, фритюр майы жана тоок филеси керек',
-    'e.g. pizza mozzarella, frying oil and chicken fillet',
-  ],
-  'Получить прайс-лист в WhatsApp': ['Баа тизмесин WhatsApp’тан алуу', 'Get the price list on WhatsApp'],
 
   // Товары: название, фасовка, описание, подпись к фото
   'Сыр Моцарелла для пиццы': ['Пицца үчүн моцарелла сыры', 'Mozzarella for pizza'],
@@ -396,16 +354,6 @@ export const messages: Record<string, [ky: string, en: string]> = {
   'За 1 кг': ['1 кг үчүн', 'Per 1 kg'],
   'Хрустящие и сочные, свежий урожай': ['Кытырак жана ширелүү, жаңы түшүм', 'Crisp and juicy, fresh harvest'],
   'Яблоки отборные сладкие': ['Тандалма таттуу алмалар', 'Selected sweet apples'],
-  'Гель для мытья посуды': ['Идиш жуугуч гель', 'Dishwashing gel'],
-  'Густая пена, легко смывается водой': ['Коюу көбүк, сууга оңой жуулат', 'Thick foam, rinses off easily'],
-  'Средство для мытья посуды 5 л': ['Идиш жуугуч каражат 5 л', 'Dishwashing liquid 5 l'],
-  'Салфетки Z-сложения': ['Z-бүктөлүүдөгү салфеткалар', 'Z-fold paper towels'],
-  'Упаковка: 12 пачек': ['Таңгакта: 12 пачка', 'Pack: 12 bundles'],
-  'Для диспенсеров, кафе и дома, 2 слоя': [
-    'Диспенсерге, кафеге жана үйгө, 2 кабат',
-    'For dispensers, cafés and home, 2-ply',
-  ],
-  'Бумажные полотенца и салфетки': ['Кагаз сүлгү жана салфеткалар', 'Paper towels and napkins'],
 
   // Cookie и реквизиты
   'Уведомление о cookie': ['Cookie жөнүндө билдирүү', 'Cookie notice'],
@@ -471,10 +419,10 @@ export const messages: Record<string, [ky: string, en: string]> = {
       'The site doesn’t save them. They go into the WhatsApp message text, and the store only gets them when you tap “Send” yourself.',
     ],
   'Другие сервисы': ['Башка кызматтар', 'Other services'],
-  'Шрифты и фотографии загружаются с серверов Google, поэтому Google видит ваш IP-адрес. WhatsApp, Instagram, 2ГИС и Google Карты открываются по ссылкам и работают по своим правилам.':
+  'Шрифты загружаются с серверов Google, поэтому Google видит ваш IP-адрес. WhatsApp, Instagram, 2ГИС и Google Карты открываются по ссылкам и работают по своим правилам.':
     [
-      'Шрифттер жана сүрөттөр Google серверлеринен жүктөлөт, ошондуктан Google сиздин IP-дарегиңизди көрөт. WhatsApp, Instagram, 2ГИС жана Google Карта шилтеме аркылуу ачылып, өз эрежелери менен иштейт.',
-      'Fonts and photos load from Google’s servers, so Google sees your IP address. WhatsApp, Instagram, 2GIS and Google Maps open via links and follow their own rules.',
+      'Шрифттер Google серверлеринен жүктөлөт, ошондуктан Google сиздин IP-дарегиңизди көрөт. WhatsApp, Instagram, 2ГИС жана Google Карта шилтеме аркылуу ачылып, өз эрежелери менен иштейт.',
+      'Fonts load from Google’s servers, so Google sees your IP address. WhatsApp, Instagram, 2GIS and Google Maps open via links and follow their own rules.',
     ],
   'Как изменить выбор': ['Тандоону кантип өзгөртүү керек', 'How to change your choice'],
   'Откройте настройки cookie здесь или внизу любой страницы. Удалить данные можно и в настройках браузера.': [

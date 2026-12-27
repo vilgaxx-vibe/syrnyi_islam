@@ -14,6 +14,8 @@ export const site = {
   phoneDisplay,
   whatsappNumber,
   whatsappUrl: `https://wa.me/${whatsappNumber}`,
-  twoGisUrl: `https://2gis.kg/osh/search/${encodeURIComponent('Алайская 35а')}`,
-  googleMapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Ош, ул. Алайская, 35А, Кыргызстан')}`,
+  // Карточка магазина «Сырный» в 2ГИС
+  twoGisUrl: 'https://2gis.kg/osh/firm/70000001110681706',
+  // Точка дома Алайская, 35а. По координатам, потому что по тексту Google не находит адрес
+  googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=40.539208%2C72.801491',
 }

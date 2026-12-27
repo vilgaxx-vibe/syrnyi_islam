@@ -1,32 +1,12 @@
-export const businessTypes = [
-  {
-    label: 'Кафе / Ресторан',
-    value: 'Кафе / Ресторан',
-  },
-  {
-    label: 'Пиццерия / Фастфуд',
-    value: 'Пиццерия / Фастфуд',
-  },
-  {
-    label: 'Пекарня / Кондитерская',
-    value: 'Пекарня / Кондитерская',
-  },
-  {
-    label: 'Магазин / Розница',
-    value: 'Магазин / Торговая точка',
-  },
-]
+import type { CategoryId } from './products'
 
-export const horecaCategories = [
-  'Сыры и молочная продукция',
-  'Мясо, птица и колбасы',
-  'Бакалея, крупы и масло',
-  'Замороженные полуфабрикаты',
-  'Овощи и фрукты',
-  'Хозтовары и расходники',
+/** Формат заведения сразу отмечает категории, которые ему обычно нужны. */
+export const businessTypes: { label: string; categories: CategoryId[] }[] = [
+  { label: 'Кафе / Ресторан', categories: ['cheese', 'meat', 'produce'] },
+  { label: 'Пиццерия / Фастфуд', categories: ['cheese', 'meat', 'frozen'] },
+  { label: 'Пекарня / Кондитерская', categories: ['cheese', 'grocery'] },
+  { label: 'Магазин / Розница', categories: ['cheese', 'meat', 'grocery', 'frozen', 'produce'] },
 ]
-
-export const purchaseFrequencies = ['Ежедневно', '2–3 раза в неделю', '1 раз в неделю', 'Разовая крупная закупка']
 
 export const paymentMethods = [
   'QR-оплата (ELQR / MBank)',

@@ -14,16 +14,6 @@ export interface OrderDetails {
   address: string
 }
 
-export interface HorecaRequest {
-  businessType: string
-  categories: string[]
-  name: string
-  phone: string
-  company: string
-  frequency: string
-  note: string
-}
-
 export function whatsappLink(text: string) {
   return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(text)}`
 }
@@ -70,16 +60,6 @@ export function priceQuestionLink(item: string) {
   )
 }
 
-export function horecaLink(request: HorecaRequest) {
-  const lines = [
-    'Здравствуйте! Запрос оптового прайса для бизнеса:',
-    `Формат: ${request.businessType}`,
-    `Заведение: ${request.company.trim() || 'Не указано'}`,
-    `Имя: ${request.name.trim() || 'Не указано'}`,
-    `Телефон: ${request.phone.trim() || 'Не указан'}`,
-    `Частота: ${request.frequency}`,
-    `Категории: ${request.categories.join(', ') || 'Все категории'}`,
-  ]
-  if (request.note.trim()) lines.push(`Комментарий: ${request.note.trim()}`)
-  return whatsappLink(lines.join('\n'))
+export function missingItemsLink(businessType: string, items: string) {
+  return whatsappLink(['Здравствуйте! Не нашли в прайсе на сайте:', items.trim(), `Формат: ${businessType}`].join('\n'))
 }

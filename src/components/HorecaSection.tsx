@@ -1,8 +1,6 @@
 import { ArrowRight, Check } from 'lucide-react'
 import { useI18n } from '../i18n'
 import { images } from '../data/images'
-import type { Product } from '../data/products'
-import { PriceList } from './PriceList'
 import { Reveal } from './ui/Reveal'
 import { SafeImage } from './ui/SafeImage'
 import { arrow, button } from './ui/styles'
@@ -15,12 +13,11 @@ const advantages = [
 ]
 
 interface HorecaSectionProps {
-  quantities: Record<string, number>
-  onAdd: (product: Product) => void
+  onOpenPriceList: () => void
   onOpenFullForm: () => void
 }
 
-export function HorecaSection({ quantities, onAdd, onOpenFullForm }: HorecaSectionProps) {
+export function HorecaSection({ onOpenPriceList, onOpenFullForm }: HorecaSectionProps) {
   const { t } = useI18n()
   return (
     <section id="horeca" className="section bg-subtle">
@@ -31,7 +28,7 @@ export function HorecaSection({ quantities, onAdd, onOpenFullForm }: HorecaSecti
             <h2 className="title-2 mt-3">{t('Надежные поставки для кафе, ресторанов и магазинов в Оше')}</h2>
             <p className="mt-4 max-w-2xl leading-relaxed text-muted">
               {t(
-                'Закрываем ежедневные потребности вашей кухни и торговой точки: стабильное качество сыров, соусов, мяса и расходников по фиксированному оптовому прайсу.',
+                'Закрываем ежедневные потребности вашей кухни и торговой точки: сыры, мясо, бакалея, овощи и заморозка по фиксированному оптовому прайсу.',
               )}
             </p>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-x-8">
@@ -42,10 +39,15 @@ export function HorecaSection({ quantities, onAdd, onOpenFullForm }: HorecaSecti
                 </li>
               ))}
             </ul>
-            <button type="button" onClick={onOpenFullForm} className={`${button.link} mt-4 text-left`}>
-              {t('Заполнить анкету для бизнеса')}
-              <ArrowRight className={`${arrow} group-hover/link:translate-x-1`} aria-hidden />
-            </button>
+            <div className="mt-7 flex flex-col items-start gap-x-6 gap-y-2 sm:flex-row sm:items-center">
+              <a href="#price-list" onClick={onOpenPriceList} className={`${button.secondary} max-sm:w-full`}>
+                {t('Открыть прайс-лист')}
+              </a>
+              <button type="button" onClick={onOpenFullForm} className={`${button.link} text-left`}>
+                {t('Подобрать прайс для бизнеса')}
+                <ArrowRight className={`${arrow} group-hover/link:translate-x-1`} aria-hidden />
+              </button>
+            </div>
           </div>
           <SafeImage
             src={images.horecaKitchen}
@@ -53,9 +55,6 @@ export function HorecaSection({ quantities, onAdd, onOpenFullForm }: HorecaSecti
             className="aspect-[16/9] w-full rounded-card lg:aspect-[4/3]"
           />
         </Reveal>
-        <div className="mt-10 md:mt-14">
-          <PriceList quantities={quantities} onAdd={onAdd} />
-        </div>
       </div>
     </section>
   )

@@ -1,10 +1,10 @@
-import { images } from './images'
-
-export type CategoryId = 'cheese' | 'meat' | 'grocery' | 'frozen' | 'produce' | 'household'
+export type CategoryId = 'cheese' | 'meat' | 'grocery' | 'frozen' | 'produce'
 
 export interface Category {
   id: CategoryId
   label: string
+  /** Короткое название для кнопок фильтра. */
+  short: string
 }
 
 export interface Product {
@@ -16,6 +16,7 @@ export interface Product {
   description: string
   retailPrice: number
   wholesalePrice: number
+  /** Рисунок в public/products. Для фото положите файл туда же и впишите путь, например '/products/cheese-1.jpg'. */
   image: string
   imageAlt: string
   whatsappText: string
@@ -26,27 +27,28 @@ export interface Product {
 export const categories: Category[] = [
   {
     id: 'cheese',
-    label: 'Сыры и молочная продукция',
+    label: 'Молочные продукты',
+    short: 'Молочные продукты',
   },
   {
     id: 'meat',
-    label: 'Мясо, птица и колбасы',
+    label: 'Мясные продукты',
+    short: 'Мясные продукты',
   },
   {
     id: 'grocery',
     label: 'Бакалея и крупы',
+    short: 'Бакалея',
   },
   {
     id: 'frozen',
     label: 'Замороженные полуфабрикаты',
+    short: 'Заморозка',
   },
   {
     id: 'produce',
     label: 'Овощи и фрукты',
-  },
-  {
-    id: 'household',
-    label: 'Хозтовары',
+    short: 'Овощи и фрукты',
   },
 ]
 
@@ -60,7 +62,7 @@ export const products: Product[] = [
     description: 'Отлично тянется и плавится, 45% жирности',
     retailPrice: 490,
     wholesalePrice: 455,
-    image: images.cheese,
+    image: '/products/cheese-1.svg',
     imageAlt: 'Сыр Моцарелла для пиццы',
     whatsappText: 'Здравствуйте! Хочу заказать Сыр Моцарелла для пиццы (1 кг)',
     keywords: 'сыр сыры молочное сүт cheese',
@@ -74,7 +76,7 @@ export const products: Product[] = [
     description: 'Насыщенный сливочный вкус для бургеров и сэндвичей',
     retailPrice: 640,
     wholesalePrice: 590,
-    image: images.cheese,
+    image: '/products/cheese-2.svg',
     imageAlt: 'Сыр Чеддер для бургеров',
     whatsappText: 'Здравствуйте! Хочу заказать Сыр Чеддер ломтевой',
     keywords: 'сыр сыры молочное cheese',
@@ -88,7 +90,7 @@ export const products: Product[] = [
     description: 'Натуральные сливки без растительных жиров',
     retailPrice: 340,
     wholesalePrice: 315,
-    image: images.cheese,
+    image: '/products/cheese-3.svg',
     imageAlt: 'Масло сливочное 82.5%',
     whatsappText: 'Здравствуйте! Хочу заказать Масло сливочное 82.5%',
     keywords: 'масло молочное май butter',
@@ -102,7 +104,7 @@ export const products: Product[] = [
     description: 'Плотная кремовая текстура для кондитерских и суши-баров',
     retailPrice: 1180,
     wholesalePrice: 1090,
-    image: images.cheese,
+    image: '/products/cheese-4.svg',
     imageAlt: 'Сыр Творожный Cremette',
     whatsappText: 'Здравствуйте! Хочу заказать Творожный сыр (2 кг)',
     keywords: 'сыр сыры творог кремчиз быштак cheese',
@@ -116,7 +118,7 @@ export const products: Product[] = [
     description: 'Свежая поставка каждое утро, без воды',
     retailPrice: 330,
     wholesalePrice: 305,
-    image: images.meat,
+    image: '/products/meat-1.svg',
     imageAlt: 'Филе куриное охлажденное',
     whatsappText: 'Здравствуйте! Хочу заказать Филе куриное (1 кг)',
     keywords: 'курица мясо птица тоок эт chicken meat',
@@ -130,7 +132,7 @@ export const products: Product[] = [
     description: 'Классическая пряная говяжья салями',
     retailPrice: 720,
     wholesalePrice: 670,
-    image: images.meat,
+    image: '/products/meat-2.svg',
     imageAlt: 'Колбаса пепперони халал',
     whatsappText: 'Здравствуйте! Хочу заказать Пепперони для пиццы',
     keywords: 'колбаса мясо говядина эт sausage meat',
@@ -144,7 +146,7 @@ export const products: Product[] = [
     description: 'Сочные, не лопаются при жарке на гриле',
     retailPrice: 410,
     wholesalePrice: 375,
-    image: images.meat,
+    image: '/products/meat-3.svg',
     imageAlt: 'Сосиски молочные халал',
     whatsappText: 'Здравствуйте! Хочу заказать Сосиски для хот-догов',
     keywords: 'колбаса сосиска мясо эт sausage meat',
@@ -158,7 +160,7 @@ export const products: Product[] = [
     description: 'Без запаха, не пенится при фритюре',
     retailPrice: 680,
     wholesalePrice: 635,
-    image: images.grocery,
+    image: '/products/groc-1.svg',
     imageAlt: 'Масло подсолнечное 5 л',
     whatsappText: 'Здравствуйте! Хочу заказать Масло подсолнечное 5 л',
     keywords: 'масло растительное фритюр май oil',
@@ -172,7 +174,7 @@ export const products: Product[] = [
     description: 'Рассыпчатый, идеален для плова и гарниров',
     retailPrice: 850,
     wholesalePrice: 790,
-    image: images.grocery,
+    image: '/products/groc-2.svg',
     imageAlt: 'Рис лазер',
     whatsappText: 'Здравствуйте! Хочу заказать Рис лазер (5 кг)',
     keywords: 'крупа плов күрүч rice',
@@ -186,7 +188,7 @@ export const products: Product[] = [
     description: 'Хрустящая корочка, быстро жарится',
     retailPrice: 540,
     wholesalePrice: 495,
-    image: images.frozen,
+    image: '/products/froz-1.svg',
     imageAlt: 'Картофель фри 2.5 кг',
     whatsappText: 'Здравствуйте! Хочу заказать Картофель фри (2.5 кг)',
     keywords: 'картошка картофель заморозка картошка potato fries',
@@ -200,7 +202,7 @@ export const products: Product[] = [
     description: 'Тонкое тесто и сочный фарш без сои',
     retailPrice: 390,
     wholesalePrice: 350,
-    image: images.frozen,
+    image: '/products/froz-2.svg',
     imageAlt: 'Пельмени домашние с говядиной',
     whatsappText: 'Здравствуйте! Хочу заказать Пельмени домашние',
     keywords: 'заморозка мясо говядина чүчпара эт meat dumplings',
@@ -214,7 +216,7 @@ export const products: Product[] = [
     description: 'Сладкие и плотные, для салатов и бургеров',
     retailPrice: 145,
     wholesalePrice: 125,
-    image: images.produce,
+    image: '/products/prod-1.svg',
     imageAlt: 'Томаты свежие розовые',
     whatsappText: 'Здравствуйте! Хочу заказать Томаты розовые',
     keywords: 'помидоры овощи жашылча tomato vegetables',
@@ -228,37 +230,9 @@ export const products: Product[] = [
     description: 'Хрустящие и сочные, свежий урожай',
     retailPrice: 110,
     wholesalePrice: 95,
-    image: images.produce,
+    image: '/products/prod-2.svg',
     imageAlt: 'Яблоки отборные сладкие',
     whatsappText: 'Здравствуйте! Хочу заказать Яблоки Голден',
     keywords: 'фрукты яблоко алма мөмө fruit apple',
-  },
-  {
-    id: 'house-1',
-    category: 'household',
-    name: 'Гель для мытья посуды',
-    cartName: 'Гель для посуды (5 л)',
-    pack: 'Канистра: 5 литров',
-    description: 'Густая пена, легко смывается водой',
-    retailPrice: 360,
-    wholesalePrice: 320,
-    image: images.household,
-    imageAlt: 'Средство для мытья посуды 5 л',
-    whatsappText: 'Здравствуйте! Хочу заказать Гель для посуды (5 л)',
-    keywords: 'моющее средство посуда мыло хозтовары soap',
-  },
-  {
-    id: 'house-2',
-    category: 'household',
-    name: 'Салфетки Z-сложения',
-    cartName: 'Салфетки Z-сложения (12 пачек)',
-    pack: 'Упаковка: 12 пачек',
-    description: 'Для диспенсеров, кафе и дома, 2 слоя',
-    retailPrice: 520,
-    wholesalePrice: 470,
-    image: images.household,
-    imageAlt: 'Бумажные полотенца и салфетки',
-    whatsappText: 'Здравствуйте! Хочу заказать Салфетки Z-сложения',
-    keywords: 'бумага полотенца хозтовары кагаз paper napkins',
   },
 ]

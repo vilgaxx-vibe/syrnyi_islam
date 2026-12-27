@@ -10,7 +10,7 @@ React, TypeScript, Vite, Tailwind CSS.
 - `src/data/site.ts`: телефон, WhatsApp, адрес, часы, соцсети
 - `src/data/company.ts`: реквизиты компании
 - `src/data/products.ts`: товары и цены
-- `src/data/images.ts`: фотографии
+- `public/images`: главное фото и кухня, `public/products`: картинки товаров
 - `src/index.css`: цвета, шрифты, скругления
 
 Языки (русский, кыргызский, английский):

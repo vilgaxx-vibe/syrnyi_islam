@@ -114,7 +114,7 @@ export function LegalPage({ onNavigate, onOpenCookieSettings }: LegalPageProps) 
             <h3 className="mt-7 font-semibold">{t('Другие сервисы')}</h3>
             <p className="mt-2">
               {t(
-                'Шрифты и фотографии загружаются с серверов Google, поэтому Google видит ваш IP-адрес. WhatsApp, Instagram, 2ГИС и Google Карты открываются по ссылкам и работают по своим правилам.',
+                'Шрифты загружаются с серверов Google, поэтому Google видит ваш IP-адрес. WhatsApp, Instagram, 2ГИС и Google Карты открываются по ссылкам и работают по своим правилам.',
               )}
             </p>
 
