@@ -7,11 +7,13 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir .ssr --logLevel warn && node scripts/prerender.mjs",
     "preview": "vite preview",
     "i18n": "node scripts/check-i18n.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/manrope": "^6.0.0",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

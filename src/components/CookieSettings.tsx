@@ -29,7 +29,7 @@ export function CookieSettings({ consent, onSave, onClose, onOpenPolicy }: Cooki
             <div>
               <p className="font-semibold">{t('Необходимые')}</p>
               <p className="mt-1 text-sm leading-relaxed text-muted">
-                {t('Корзина и язык, пока открыта вкладка, и ваш выбор в этом окне. Без них сайт не работает.')}
+                {t('Корзина, заказ и язык, пока открыта вкладка, и ваш выбор в этом окне. Без них сайт не работает.')}
               </p>
             </div>
             <span className="shrink-0 text-sm font-semibold text-brand">{t('Всегда')}</span>
@@ -38,7 +38,7 @@ export function CookieSettings({ consent, onSave, onClose, onOpenPolicy }: Cooki
             <span>
               <span className="block font-semibold">{t('Запоминать меня')}</span>
               <span className="mt-1 block text-sm leading-relaxed text-muted">
-                {t('Корзина и язык сохранятся до следующего посещения.')}
+                {t('Корзина, прошлый заказ и язык сохранятся до следующего посещения.')}
               </span>
             </span>
             <input

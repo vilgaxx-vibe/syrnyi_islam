@@ -8,6 +8,8 @@ export const languages = [
 ] as const
 
 export type Lang = (typeof languages)[number]['id']
+/** У каждого языка свой адрес: /, /ky/, /en/. */
+export const langPath = (lang: Lang) => (lang === 'ru' ? '/' : `/${lang}/`)
 type Params = Record<string, string | number>
 
 /** Ключ перевода — сам русский текст. Если перевода нет, показывается русский. */

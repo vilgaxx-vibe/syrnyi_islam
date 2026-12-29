@@ -1,5 +1,5 @@
 import { LayoutGrid, List, MessageCircle, Search } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { categories, products, type CategoryId, type Product } from '../data/products'
 import { useI18n } from '../i18n'
 import { matchesQuery } from '../lib/search'
@@ -20,6 +20,7 @@ export interface CatalogActions {
 interface CatalogProps extends CatalogActions {
   layout: CatalogLayout
   onLayout: (layout: CatalogLayout) => void
+  notice: ReactNode
 }
 
 /** Сколько карточек видно сразу во «Всех товарах», чтобы страница не была бесконечной. */
@@ -34,7 +35,7 @@ const layouts = [
   { id: 'list', label: 'Список', icon: List },
 ] as const
 
-export function Catalog({ quantities, onAdd, onChangeQty, onOpenProduct, layout, onLayout }: CatalogProps) {
+export function Catalog({ quantities, onAdd, onChangeQty, onOpenProduct, layout, onLayout, notice }: CatalogProps) {
   const { t } = useI18n()
   const [filter, setFilter] = useState<CategoryId | 'all'>('all')
   const [query, setQuery] = useState('')
@@ -79,6 +80,7 @@ export function Catalog({ quantities, onAdd, onChangeQty, onOpenProduct, layout,
         <p className="mt-3 max-w-2xl text-muted">
           {t('Оптовые цены от 1 единицы. Соберите заказ и отправьте его в WhatsApp.')}
         </p>
+        {notice && <div className="mt-6">{notice}</div>}
       </div>
 
       <div id="price-list" className="mt-2 scroll-mt-0 pt-4">

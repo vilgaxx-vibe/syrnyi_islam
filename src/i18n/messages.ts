@@ -208,9 +208,9 @@ export const messages: Record<string, [ky: string, en: string]> = {
   'Выгода к розничной цене:': ['Чекене баадан үнөм:', 'You save vs retail:'],
   'Оформление заказа': ['Буйрутма берүү', 'Checkout'],
   'Заказ готов к отправке': ['Буйрутма жөнөтүүгө даяр', 'Your order is ready to send'],
-  'После этого менеджер подтвердит наличие и время. Корзина сохранена, пока вы сами её не очистите.': [
-    'Андан кийин менеджер товардын бар экенин жана убактысын ырастайт. Себет өзүңүз тазалаганга чейин сакталат.',
-    'The manager will then confirm availability and time. Your cart is kept until you clear it.',
+  'После этого менеджер подтвердит наличие и время. Этот заказ потом можно повторить одной кнопкой.': [
+    'Андан кийин менеджер товардын бар экенин жана убактысын ырастайт. Бул буйрутманы кийин бир басуу менен кайталасаңыз болот.',
+    'The manager will then confirm availability and time. You can repeat this order later in one tap.',
   ],
   'Вернуться в маркет «Сырный»': ['«Сырный» маркетине кайтуу', 'Back to Syrnyi Market'],
   'Корзина и оформление заказа': ['Себет жана буйрутма берүү', 'Cart & checkout'],
@@ -367,14 +367,14 @@ export const messages: Record<string, [ky: string, en: string]> = {
   'Настройки cookie': ['Cookie жөндөөлөрү', 'Cookie settings'],
   Необходимые: ['Зарыл', 'Necessary'],
   Всегда: ['Дайыма', 'Always on'],
-  'Корзина и язык, пока открыта вкладка, и ваш выбор в этом окне. Без них сайт не работает.': [
-    'Барак ачык турганда себет менен тил жана бул терезедеги тандооңуз. Аларсыз сайт иштебейт.',
-    'Your cart and language while the tab is open, and your choice in this window. The site can’t work without them.',
+  'Корзина, заказ и язык, пока открыта вкладка, и ваш выбор в этом окне. Без них сайт не работает.': [
+    'Барак ачык турганда себет, буйрутма жана тил, ошондой эле бул терезедеги тандооңуз. Аларсыз сайт иштебейт.',
+    'Your cart, order and language while the tab is open, and your choice in this window. The site can’t work without them.',
   ],
   'Запоминать меня': ['Мени эстеп калуу', 'Remember me'],
-  'Корзина и язык сохранятся до следующего посещения.': [
-    'Себет жана тил кийинки киргениңизге чейин сакталат.',
-    'Your cart and language will be kept until your next visit.',
+  'Корзина, прошлый заказ и язык сохранятся до следующего посещения.': [
+    'Себет, мурунку буйрутма жана тил кийинки киргениңизге чейин сакталат.',
+    'Your cart, last order and language will be kept until your next visit.',
   ],
   'Сохранить выбор': ['Тандоону сактоо', 'Save choice'],
   'Подробнее о cookie': ['Cookie жөнүндө кененирээк', 'More about cookies'],
@@ -421,10 +421,10 @@ export const messages: Record<string, [ky: string, en: string]> = {
       'The site doesn’t save them. They go into the WhatsApp message text, and the store only gets them when you tap “Send” yourself.',
     ],
   'Другие сервисы': ['Башка кызматтар', 'Other services'],
-  'Шрифты загружаются с серверов Google, поэтому Google видит ваш IP-адрес. WhatsApp, Instagram, 2ГИС и Google Карты открываются по ссылкам и работают по своим правилам.':
+  'Шрифты и картинки хранятся на самом сайте, со сторонних серверов ничего не загружается. WhatsApp, Instagram, 2ГИС и Google Карты открываются по ссылкам и работают по своим правилам.':
     [
-      'Шрифттер Google серверлеринен жүктөлөт, ошондуктан Google сиздин IP-дарегиңизди көрөт. WhatsApp, Instagram, 2ГИС жана Google Карта шилтеме аркылуу ачылып, өз эрежелери менен иштейт.',
-      'Fonts load from Google’s servers, so Google sees your IP address. WhatsApp, Instagram, 2GIS and Google Maps open via links and follow their own rules.',
+      'Шрифттер жана сүрөттөр сайттын өзүндө сакталат, башка серверлерден эч нерсе жүктөлбөйт. WhatsApp, Instagram, 2ГИС жана Google Карта шилтеме аркылуу ачылып, өз эрежелери менен иштейт.',
+      'Fonts and images are stored on the site itself; nothing loads from third-party servers. WhatsApp, Instagram, 2GIS and Google Maps open via links and follow their own rules.',
     ],
   'Как изменить выбор': ['Тандоону кантип өзгөртүү керек', 'How to change your choice'],
   'Откройте настройки cookie здесь или внизу любой страницы. Удалить данные можно и в настройках браузера.': [
@@ -457,9 +457,26 @@ export const messages: Record<string, [ky: string, en: string]> = {
     'Pay after the manager confirms your order: the total may change after weighing.',
   ],
 
+  // Прошлый заказ и наличие
+  'Прошлый заказ': ['Мурунку буйрутма', 'Last order'],
+  Повторить: ['Кайталоо', 'Order again'],
+  'Чтобы повторить его одной кнопкой': ['Аны бир басуу менен кайталоо үчүн', 'So you can repeat it in one tap'],
+  'Сейчас нет: {names}': ['Азыр жок: {names}', 'Out of stock now: {names}'],
+  'Нет в наличии': ['Азыр жок', 'Out of stock'],
+  'Спросить, когда появится': ['Качан болорун суроо', 'Ask when it will be back'],
+
+  // Поиск Google
+  Ош: ['Ош', 'Osh'],
+  'ул. Алайская, 35А': ['Алай көчөсү, 35А', '35A Alaiskaya St'],
+  'Сыр, мясо, бакалея, овощи и заморозка по оптовым ценам от 1 единицы. Маркет «Сырный» в Оше, ул. Алайская, 35А. Доставка по городу, заказ в WhatsApp.':
+    [
+      'Сыр, эт, бакалея, жашылча жана тоңдурулган азыктар 1 даанадан баштап дүң баада. Ош, Алай көчөсү, 35А, «Сырный» маркети. Шаар боюнча жеткирүү, WhatsApp аркылуу буйрутма.',
+      'Cheese, meat, groceries, vegetables and frozen food at wholesale prices from 1 item. Syrnyi Market, 35A Alaiskaya St, Osh. City delivery, order on WhatsApp.',
+    ],
+
   // Вкладка браузера
-  'Сырный — Оптово-розничный продуктовый маркет в г. Ош': [
-    'Сырный — Ош шаарындагы дүң жана чекене азык-түлүк маркети',
-    'Syrnyi — wholesale and retail food market in Osh',
+  'Сырный — продукты оптом и в розницу в Оше': [
+    'Сырный — Ошто дүң жана чекене азык-түлүк',
+    'Syrnyi — wholesale and retail food in Osh',
   ],
 }

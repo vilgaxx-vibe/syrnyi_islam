@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Benefits } from './Benefits'
 import { Catalog, type CatalogActions, type CatalogLayout } from './Catalog'
 import { Contacts } from './Contacts'
@@ -10,8 +10,17 @@ import type { Navigate } from './navigation'
 /** Ссылка на сайт с #price-list сразу открывает каталог списком: её удобно отправлять кафе. */
 const PRICE_HASH = '#price-list'
 
-export function HomePage({ onNavigate, ...catalog }: CatalogActions & { onNavigate: Navigate }) {
-  const [layout, setLayout] = useState<CatalogLayout>(() => (window.location.hash === PRICE_HASH ? 'list' : 'grid'))
+interface HomePageProps extends CatalogActions {
+  onNavigate: Navigate
+  animate: boolean
+  /** Блок над каталогом, например прошлый заказ. */
+  notice: ReactNode
+}
+
+export function HomePage({ onNavigate, animate, notice, ...catalog }: HomePageProps) {
+  const [layout, setLayout] = useState<CatalogLayout>(() =>
+    typeof window !== 'undefined' && window.location.hash === PRICE_HASH ? 'list' : 'grid',
+  )
 
   useEffect(() => {
     if (window.location.hash === PRICE_HASH) {
@@ -22,10 +31,10 @@ export function HomePage({ onNavigate, ...catalog }: CatalogActions & { onNaviga
   const openPriceList = () => setLayout('list')
 
   return (
-    <main className="flex-1 animate-fade bg-canvas">
+    <main className={`flex-1 bg-canvas ${animate ? 'animate-fade' : ''}`}>
       <Hero onOpenPriceList={openPriceList} />
       <Benefits />
-      <Catalog {...catalog} layout={layout} onLayout={setLayout} />
+      <Catalog {...catalog} notice={notice} layout={layout} onLayout={setLayout} />
       <HorecaSection onOpenPriceList={openPriceList} onOpenFullForm={() => onNavigate('horeca')} />
       <Delivery />
       <Contacts />

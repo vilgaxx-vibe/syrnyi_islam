@@ -12,7 +12,8 @@ export interface Consent {
 const CONSENT_KEY = 'syrnyi_cookie_consent'
 export const LANG_KEY = 'syrnyi_lang'
 export const CART_KEY = 'syrnyi_market_cart_v1'
-const savedKeys = [LANG_KEY, CART_KEY]
+export const LAST_ORDER_KEY = 'syrnyi_last_order'
+const savedKeys = [LANG_KEY, CART_KEY, LAST_ORDER_KEY]
 
 // Хранилище может быть недоступно (приватный режим): сайт должен работать и без него.
 function attempt<T>(action: () => T, fallback: T): T {

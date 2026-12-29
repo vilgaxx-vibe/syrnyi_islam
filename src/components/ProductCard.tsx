@@ -15,6 +15,8 @@ export interface ProductItemProps {
 /** Нажатие на любое место карточки, кроме кнопок корзины, открывает окно товара. */
 const openArea = 'text-left after:absolute after:inset-0 hover:text-brand transition-colors duration-300'
 
+const soldOut = 'opacity-50 grayscale'
+
 export function ProductCard({ product, qty, onAdd, onChangeQty, onOpen }: ProductItemProps) {
   const { t, price } = useI18n()
   const name = t(product.name)
@@ -23,7 +25,7 @@ export function ProductCard({ product, qty, onAdd, onChangeQty, onOpen }: Produc
     <article
       className={`${card} group relative flex h-full flex-col overflow-hidden transition-[border-color,box-shadow,translate] duration-500 ease-smooth hover:-translate-y-1 hover:border-gray-300 hover:shadow-card`}
     >
-      <SafeImage src={product.image} alt="" className="aspect-[4/3] w-full" />
+      <SafeImage src={product.image} alt="" className={`aspect-[4/3] w-full ${product.outOfStock ? soldOut : ''}`} />
       <div className="flex flex-1 flex-col p-3 sm:p-4">
         <h3 className="text-[15px] leading-snug font-semibold sm:text-[17px]">
           <button type="button" onClick={onOpen} className={openArea}>
@@ -40,7 +42,7 @@ export function ProductCard({ product, qty, onAdd, onChangeQty, onOpen }: Produc
           </p>
         </div>
         <div className="relative z-10 mt-3">
-          <AddToCart name={name} qty={qty} onAdd={onAdd} onChangeQty={onChangeQty} />
+          <AddToCart name={name} qty={qty} outOfStock={product.outOfStock} onAdd={onAdd} onChangeQty={onChangeQty} />
         </div>
       </div>
     </article>
@@ -53,7 +55,11 @@ export function ProductRow({ product, qty, onAdd, onChangeQty, onOpen }: Product
 
   return (
     <div className="group relative flex items-center gap-3 py-3 sm:gap-4">
-      <SafeImage src={product.image} alt="" className="size-12 shrink-0 rounded-control sm:size-14" />
+      <SafeImage
+        src={product.image}
+        alt=""
+        className={`size-12 shrink-0 rounded-control sm:size-14 ${product.outOfStock ? soldOut : ''}`}
+      />
       <div className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
         <div className="min-w-0">
           <button type="button" onClick={onOpen} className={`${openArea} leading-snug font-medium`}>
@@ -69,7 +75,14 @@ export function ProductRow({ product, qty, onAdd, onChangeQty, onOpen }: Product
         </div>
       </div>
       <div className="relative z-10">
-        <AddToCart compact name={name} qty={qty} onAdd={onAdd} onChangeQty={onChangeQty} />
+        <AddToCart
+          compact
+          name={name}
+          qty={qty}
+          outOfStock={product.outOfStock}
+          onAdd={onAdd}
+          onChangeQty={onChangeQty}
+        />
       </div>
     </div>
   )

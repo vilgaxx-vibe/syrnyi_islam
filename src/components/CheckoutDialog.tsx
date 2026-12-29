@@ -1,5 +1,5 @@
 import { MessageCircle } from 'lucide-react'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useI18n } from '../i18n'
 import { paymentMethods } from '../data/options'
 import { site } from '../data/site'
@@ -26,9 +26,20 @@ interface CheckoutDialogProps {
   onClear: () => void
   onClose: () => void
   onGoToCatalog: () => void
+  /** Заказ передан в WhatsApp: запоминаем его, чтобы можно было повторить. */
+  onSent: () => void
+  notice: ReactNode
 }
 
-export function CheckoutDialog({ items, onChangeQty, onClear, onClose, onGoToCatalog }: CheckoutDialogProps) {
+export function CheckoutDialog({
+  items,
+  onChangeQty,
+  onClear,
+  onClose,
+  onGoToCatalog,
+  onSent,
+  notice,
+}: CheckoutDialogProps) {
   const { t, price } = useI18n()
   const [method, setMethod] = useState<Method>('delivery')
   const [name, setName] = useState('')
@@ -37,15 +48,21 @@ export function CheckoutDialog({ items, onChangeQty, onClear, onClose, onGoToCat
   const [payment, setPayment] = useState(paymentMethods[0])
   const [sentLink, setSentLink] = useState('')
 
+  // Корзина очищается после отправки: заказ сохранён и повторяется одной кнопкой.
+  const finish = () => {
+    onClear()
+    onClose()
+  }
+
   if (sentLink) {
     return (
-      <Dialog title={t('Оформление заказа')} onClose={onClose}>
+      <Dialog title={t('Оформление заказа')} onClose={finish}>
         <SentNotice
           title={t('Заказ готов к отправке')}
-          text={t('После этого менеджер подтвердит наличие и время. Корзина сохранена, пока вы сами её не очистите.')}
+          text={t('После этого менеджер подтвердит наличие и время. Этот заказ потом можно повторить одной кнопкой.')}
           link={sentLink}
         >
-          <button type="button" className={button.primary} onClick={onClose}>
+          <button type="button" className={button.primary} onClick={finish}>
             {t('Вернуться в маркет «Сырный»')}
           </button>
         </SentNotice>
@@ -61,6 +78,7 @@ export function CheckoutDialog({ items, onChangeQty, onClear, onClose, onGoToCat
           <button type="button" className={button.primary} onClick={onGoToCatalog}>
             {t('Перейти в каталог')}
           </button>
+          {notice}
         </div>
       </Dialog>
     )
@@ -120,6 +138,7 @@ export function CheckoutDialog({ items, onChangeQty, onClear, onClose, onGoToCat
             })
             openWhatsApp(link)
             setSentLink(link)
+            onSent()
           }}
         >
           <fieldset>

@@ -1,5 +1,5 @@
 import { ArrowLeft, MessageCircle } from 'lucide-react'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { businessTypes } from '../data/options'
 import { categories, products, type CategoryId, type Product } from '../data/products'
 import { useI18n } from '../i18n'
@@ -13,6 +13,7 @@ import { arrow, button, card, choice, input } from './ui/styles'
 
 interface HorecaPageProps extends CatalogActions {
   items: CartItem[]
+  notice: ReactNode
   onNavigate: Navigate
   onCheckout: () => void
 }
@@ -24,6 +25,7 @@ export function HorecaPage({
   onChangeQty,
   onOpenProduct,
   items,
+  notice,
   onNavigate,
   onCheckout,
 }: HorecaPageProps) {
@@ -60,6 +62,8 @@ export function HorecaPage({
         <p className="mt-3 max-w-2xl leading-relaxed text-muted">
           {t('Отметьте, что вам нужно, и сразу увидите оптовые цены. Товары можно тут же добавить в заказ.')}
         </p>
+
+        {notice && <div className="mt-6">{notice}</div>}
 
         <div className="mt-6 grid grid-cols-1 items-start gap-8 md:mt-8 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-12">
           <div className="grid gap-5 lg:gap-7 lg:sticky lg:top-24">

@@ -63,3 +63,6 @@ export function priceQuestionLink(item: string) {
 export function missingItemsLink(businessType: string, items: string) {
   return whatsappLink(['Здравствуйте! Не нашли в прайсе на сайте:', items.trim(), `Формат: ${businessType}`].join('\n'))
 }
+
+export const restockLink = (product: Product) =>
+  whatsappLink(`Здравствуйте! Подскажите, пожалуйста, когда появится: ${product.cartName}`)

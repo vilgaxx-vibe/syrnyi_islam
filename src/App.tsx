@@ -12,6 +12,7 @@ import { HorecaPage } from './components/HorecaPage'
 import { LegalPage } from './components/LegalPage'
 import { OrderBar } from './components/OrderBar'
 import { ProductDialog } from './components/ProductDialog'
+import { RepeatOrder } from './components/RepeatOrder'
 import { Toast } from './components/Toast'
 import type { Product } from './data/products'
 import { useI18n } from './i18n'
@@ -23,9 +24,12 @@ import { useView } from './lib/useView'
 
 type Overlay = 'cart' | 'checkout' | 'callback' | 'cookies' | 'product' | null
 
+/** При сборке готовых страниц уведомление о cookie не рисуем: его увидит только новый посетитель. */
+const isServer = typeof window === 'undefined'
+
 export default function App() {
   const { t } = useI18n()
-  const { view, navigate } = useView()
+  const { view, changed, navigate } = useView()
   const [overlay, setOverlay] = useState<Overlay>(null)
   const [closing, setClosing] = useState(false)
   const closeTimer = useRef<number | undefined>(undefined)
@@ -81,6 +85,17 @@ export default function App() {
     },
   }
 
+  const repeatOrder =
+    cart.count === 0 && cart.lastOrder ? (
+      <RepeatOrder
+        order={cart.lastOrder}
+        onRepeat={() => {
+          cart.repeatOrder()
+          open('checkout')
+        }}
+      />
+    ) : null
+
   // Уведомление о cookie и полоса заказа занимают одно место: сначала выбор cookie.
   const showOrderBar = view !== 'legal' && cart.count > 0 && consent !== null
 
@@ -94,15 +109,21 @@ export default function App() {
         onOpenCart={() => open('cart')}
       />
       {view === 'horeca' ? (
-        <HorecaPage {...catalog} items={cart.items} onNavigate={navigate} onCheckout={() => open('checkout')} />
+        <HorecaPage
+          {...catalog}
+          notice={repeatOrder}
+          items={cart.items}
+          onNavigate={navigate}
+          onCheckout={() => open('checkout')}
+        />
       ) : view === 'legal' ? (
         <LegalPage onNavigate={navigate} onOpenCookieSettings={() => open('cookies')} />
       ) : (
-        <HomePage {...catalog} onNavigate={navigate} />
+        <HomePage {...catalog} animate={changed} notice={repeatOrder} onNavigate={navigate} />
       )}
       <Footer onNavigate={navigate} onOpenCookieSettings={() => open('cookies')} />
       <CookieBanner
-        visible={!consent && overlay !== 'cookies'}
+        visible={!isServer && !consent && overlay !== 'cookies'}
         onChoose={chooseCookies}
         onOpenSettings={() => open('cookies')}
       />
@@ -131,6 +152,8 @@ export default function App() {
             onChangeQty={cart.changeQty}
             onClose={close}
             onCheckout={() => open('checkout')}
+            onSent={cart.rememberOrder}
+            notice={repeatOrder}
           />
         )}
         {overlay === 'checkout' && (
@@ -138,6 +161,8 @@ export default function App() {
             items={cart.items}
             onChangeQty={cart.changeQty}
             onClear={cart.clear}
+            onSent={cart.rememberOrder}
+            notice={repeatOrder}
             onClose={close}
             onGoToCatalog={() => {
               close()

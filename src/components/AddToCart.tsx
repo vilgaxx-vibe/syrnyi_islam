@@ -7,13 +7,14 @@ import { button } from './ui/styles'
 interface AddToCartProps {
   name: string
   qty: number
+  outOfStock?: boolean
   onAdd: () => void
   onChangeQty: (delta: number) => void
   /** Маленькая кнопка «+» для списка вместо широкой «В корзину». */
   compact?: boolean
 }
 
-export function AddToCart({ name, qty, onAdd, onChangeQty, compact = false }: AddToCartProps) {
+export function AddToCart({ name, qty, outOfStock = false, onAdd, onChangeQty, compact = false }: AddToCartProps) {
   const { t } = useI18n()
   const root = useRef<HTMLDivElement>(null)
 
@@ -26,6 +27,20 @@ export function AddToCart({ name, qty, onAdd, onChangeQty, compact = false }: Ad
         root.current?.querySelector<HTMLElement>('button:last-of-type')?.focus()
       }
     })
+  }
+
+  if (outOfStock) {
+    return (
+      <p
+        className={
+          compact
+            ? 'max-w-20 text-right text-sm leading-snug text-muted'
+            : 'flex min-h-12 items-center justify-center rounded-control bg-subtle px-2 text-center text-[15px] font-medium text-muted'
+        }
+      >
+        {t('Нет в наличии')}
+      </p>
+    )
   }
 
   return (

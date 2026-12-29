@@ -1,22 +1,23 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { LANG_KEY, readSaved, writeSaved } from '../lib/storage'
-import { createI18n, I18nContext, languages, type Lang } from '.'
+import { LANG_KEY, writeSaved } from '../lib/storage'
+import { pageTitle } from '../seo'
+import { createI18n, I18nContext, type Lang } from '.'
+import { showLangInUrl } from './route'
 
-function readLang(): Lang {
-  const saved = readSaved(LANG_KEY)
-  return languages.find(({ id }) => id === saved)?.id ?? 'ru'
-}
-
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>(readLang)
+export function I18nProvider({ initialLang, children }: { initialLang: Lang; children: ReactNode }) {
+  const [lang, setLang] = useState(initialLang)
   const i18n = createI18n(lang, setLang)
-  const title = i18n.t('Сырный — Оптово-розничный продуктовый маркет в г. Ош')
 
   useEffect(() => {
     document.documentElement.lang = lang
-    document.title = title
+    document.title = pageTitle(lang)
+    showLangInUrl(lang)
     writeSaved(LANG_KEY, lang)
-  }, [lang, title])
+    // После «Назад» адрес может быть от прежнего языка: возвращаем текущий.
+    const onPopState = () => showLangInUrl(lang)
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [lang])
 
   return <I18nContext value={i18n}>{children}</I18nContext>
 }

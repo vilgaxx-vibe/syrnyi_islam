@@ -1,7 +1,7 @@
 import { MessageCircle } from 'lucide-react'
 import type { Product } from '../data/products'
 import { useI18n } from '../i18n'
-import { whatsappLink } from '../lib/whatsapp'
+import { restockLink, whatsappLink } from '../lib/whatsapp'
 import { AddToCart } from './AddToCart'
 import { Dialog } from './ui/Dialog'
 import { SafeImage } from './ui/SafeImage'
@@ -33,20 +33,20 @@ export function ProductDialog({ product, qty, onAdd, onChangeQty, onClose, onChe
             </p>
           </div>
           <div className="mt-5 flex flex-col gap-3">
-            <AddToCart name={name} qty={qty} onAdd={onAdd} onChangeQty={onChangeQty} />
-            {qty > 0 && (
+            <AddToCart name={name} qty={qty} outOfStock={product.outOfStock} onAdd={onAdd} onChangeQty={onChangeQty} />
+            {qty > 0 && !product.outOfStock && (
               <button type="button" onClick={onCheckout} className={`${button.primary} w-full animate-rise`}>
                 {t('Оформить заказ')}
               </button>
             )}
             <a
-              href={whatsappLink(product.whatsappText)}
+              href={product.outOfStock ? restockLink(product) : whatsappLink(product.whatsappText)}
               target="_blank"
               rel="noopener noreferrer"
               className={`${button.link} justify-center`}
             >
               <MessageCircle className="size-4" aria-hidden />
-              {t('Заказать в WhatsApp')}
+              {product.outOfStock ? t('Спросить, когда появится') : t('Заказать в WhatsApp')}
             </a>
           </div>
         </div>

@@ -22,6 +22,8 @@ export interface Product {
   whatsappText: string
   /** Слова, по которым покупатель тоже может искать товар. На сайте не видны. */
   keywords: string
+  /** true, если товар закончился: на сайте будет «Нет в наличии», заказать его нельзя. */
+  outOfStock?: boolean
 }
 
 export const categories: Category[] = [

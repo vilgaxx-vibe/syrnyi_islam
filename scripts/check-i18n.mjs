@@ -6,7 +6,7 @@ const keys = new Set([...dict.matchAll(/^ {2}(?:'((?:[^'\\]|\\.)*)'|([А-Яа-я
 const files = readdirSync('src', { recursive: true })
   .filter((file) => /\.tsx?$/.test(file) && !file.includes('messages') && !file.includes('whatsapp') && !file.includes('i18n') && !file.includes('company') && !file.includes('search'))
 const missing = new Set()
-const used = new Set(['Сырный — Оптово-розничный продуктовый маркет в г. Ош'])
+const used = new Set()
 const raw = []
 
 for (const file of files) {

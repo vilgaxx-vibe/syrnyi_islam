@@ -1,4 +1,5 @@
 import { MessageCircle } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { useI18n } from '../i18n'
 import { orderLink, type CartItem } from '../lib/whatsapp'
 import { OrderTotal } from './OrderTotal'
@@ -12,9 +13,11 @@ interface CartDrawerProps {
   onChangeQty: (id: string, delta: number) => void
   onClose: () => void
   onCheckout: () => void
+  onSent: () => void
+  notice: ReactNode
 }
 
-export function CartDrawer({ items, onChangeQty, onClose, onCheckout }: CartDrawerProps) {
+export function CartDrawer({ items, onChangeQty, onClose, onCheckout, onSent, notice }: CartDrawerProps) {
   const { t, price } = useI18n()
   return (
     <Dialog title={t('Ваш список заказа')} variant="drawer" onClose={onClose}>
@@ -24,6 +27,7 @@ export function CartDrawer({ items, onChangeQty, onClose, onCheckout }: CartDraw
           <button type="button" className={button.secondary} onClick={onClose}>
             {t('Продолжить выбор')}
           </button>
+          {notice}
         </div>
       ) : (
         <>
@@ -52,6 +56,7 @@ export function CartDrawer({ items, onChangeQty, onClose, onCheckout }: CartDraw
             </button>
             <a
               href={orderLink(items)}
+              onClick={onSent}
               target="_blank"
               rel="noopener noreferrer"
               className={`${button.link} mt-2 w-full justify-center`}

@@ -32,11 +32,12 @@ export function SafeImage({ src, alt, className = '', eager = false }: SafeImage
         width={512}
         height={382}
         loading={eager ? 'eager' : 'lazy'}
+        fetchPriority={eager ? 'high' : 'auto'}
         referrerPolicy="no-referrer"
         onLoad={() => setLoadedSrc(src)}
         onError={() => setFailedSrc(src)}
         className={`size-full object-cover transition-[opacity,scale] duration-700 ease-smooth group-hover:scale-[1.04] ${
-          loadedSrc === src ? '' : 'opacity-0'
+          eager || loadedSrc === src ? '' : 'opacity-0'
         }`}
       />
     </div>
